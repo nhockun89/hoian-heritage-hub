@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react';
+import { BUCKETS } from '../domain/buckets';
+import { findTagById } from '../domain/tags';
 
 export default function Navigation() {
   const [scrolled, setScrolled] = useState(false);
@@ -11,15 +13,12 @@ export default function Navigation() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = [
-    { label: 'Heritage', full: 'Heritage Sites' },
-    { label: 'Food', full: 'Food & Drink' },
-    { label: 'Nature', full: 'Nature & Outdoors' },
-    { label: 'Arts', full: 'Arts & Crafts' },
-    { label: 'Activities', full: 'Activities & Experiences' },
-    { label: 'Local Life', full: 'Local Life & Markets' },
-    { label: 'Stays', full: 'Stays & Accommodation' },
-  ];
+  const navItems = BUCKETS.map((bucket) => ({
+    id: bucket.id,
+    label: bucket.short,
+    icon: bucket.icon,
+    subItems: bucket.subItemTagIds.map((id) => findTagById(id)?.name ?? id),
+  }));
 
   return (
     <header
@@ -35,21 +34,33 @@ export default function Navigation() {
         </span>
       </div>
 
-      <nav className="hidden md:flex items-center gap-12">
-        {navLinks.map((link, index) => (
-          <a
-            key={link.label}
-            href="#"
-            title={link.full}
-            onClick={(e) => e.preventDefault()}
-            className={`font-medium transition-all py-1 text-lg ${
-              index === 0
-                ? 'text-[#815000] border-b-2 border-[#815000]'
-                : 'text-gray-600 hover:text-[#815000]'
-            }`}
-          >
-            {link.label}
-          </a>
+      <nav className="hidden md:flex items-center gap-10">
+        {navItems.map((item) => (
+          <div key={item.id} className="relative group">
+            <a
+              href="#"
+              title={item.label}
+              onClick={(e) => e.preventDefault()}
+              className="flex items-center gap-1 font-medium transition-all py-1 text-lg text-gray-600 hover:text-[#815000]"
+            >
+              {item.label}
+              <span className="material-symbols-outlined text-base">arrow_drop_down</span>
+            </a>
+            <div className="absolute top-full left-0 pt-3 opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200 z-50">
+              <div className="bg-white rounded-2xl shadow-xl p-4 min-w-[200px]">
+                {item.subItems.map((name) => (
+                  <a
+                    key={name}
+                    href="#"
+                    onClick={(e) => e.preventDefault()}
+                    className="block px-3 py-2 text-sm text-gray-600 hover:text-[#815000] hover:bg-[#faf9f5] rounded-lg"
+                  >
+                    {name}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
         ))}
       </nav>
 
