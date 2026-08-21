@@ -1,4 +1,5 @@
-import type { ExperiencesData } from "../../domain/types";
+import type { BucketTeaserData, ExperiencesData } from "../../domain/types";
+import { thisMonthData } from "./thisMonth";
 
 export const experiencesData: ExperiencesData = {
   title: "Curated Experiences",
@@ -185,4 +186,30 @@ export const experiencesData: ExperiencesData = {
         "Choose fabric in the morning, get measured, pick up your custom garment the next day. Try Yaly or Bebe Tailor.",
     },
   ],
+};
+
+export const experiencesTeaserData: BucketTeaserData = {
+  bucket: "experiences",
+  eyebrow: "Experiences",
+  title: "What Can You Actually Do",
+  description:
+    "Workshops, tours, and hands-on craft — plus this month's highlights.",
+  featured: {
+    id: `this-month-${thisMonthData.items[0].title}`,
+    title: thisMonthData.items[0].title,
+    tag: "This Month",
+    imageUrl:
+      "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&q=80",
+    count: thisMonthData.items[0].date,
+    description: thisMonthData.items[0].description,
+  },
+  cards: experiencesData.items.slice(0, 3).map((item) => ({
+    id: `exp-${item.id}`,
+    title: item.title,
+    tag: item.category,
+    imageUrl: item.imageUrl,
+    count: item.duration,
+    description: item.howTo,
+  })),
+  exploreAll: "Explore All",
 };
