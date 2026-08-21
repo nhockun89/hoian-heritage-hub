@@ -19,6 +19,7 @@
 
 import type { ColorTheme, EraValue } from "./vocabulary";
 import type { CategoryId } from "./taxonomy";
+import type { BucketId } from "./buckets";
 
 /** A simple icon name. Material Symbols codepoints are passed as
  * strings to <span className="material-symbols-outlined">. The set
@@ -272,4 +273,32 @@ export interface FooterData {
 export interface EraLabelData {
   readonly value: EraValue;
   readonly label: string;
+}
+
+// === Bucket teasers (homepage sections) ===
+
+export interface BucketTeaserCardData {
+  /** Stable, unique id for the card (tag id or editorial slug). */
+  readonly id: string;
+  readonly title: string;
+  /** Chip label, e.g. "Signature Dish". */
+  readonly tag: string;
+  readonly imageUrl: string;
+  /** Optional meta line, e.g. price "$$" or count "12 sites". */
+  readonly count?: string;
+  readonly description?: string;
+}
+
+export interface BucketTeaserData {
+  readonly bucket: BucketId;
+  /** Eyebrow label shown above the title. */
+  readonly eyebrow: string;
+  readonly title: string;
+  readonly description: string;
+  /** Large anchor card (this-month highlight, featured story, signature dish). */
+  readonly featured: BucketTeaserCardData;
+  /** Three complement cards in the grid. */
+  readonly cards: readonly BucketTeaserCardData[];
+  /** "Explore All" link label. */
+  readonly exploreAll: string;
 }

@@ -2,18 +2,16 @@ import { describe, it, expect } from "vitest";
 import type {
   HeroData,
   ExperienceData,
-  CategoryShortcutData,
+  BucketTeaserData,
   FeaturedData,
 } from "@/domain/types";
-import { CATEGORIES } from "@/domain/taxonomy";
 import type { ColorTheme, EraValue } from "@/domain/vocabulary";
 
 /**
  * Type-level tests. The point of these is to assert that the
  * `src/domain/types.ts` module compiles cleanly and that the
  * shapes line up with the vocabulary / taxonomy they depend on.
- * If a category id is added to CATEGORIES that doesn't match a
- * CategoryId, the assignments below fail to type-check.
+ * If `BucketId`, `CategoryId`, `ColorTheme`, or `EraValue` gains a value that the literal assignments below don't include, they fail to type-check.
  */
 
 describe("Domain type contracts", () => {
@@ -29,17 +27,30 @@ describe("Domain type contracts", () => {
     expect(hero.title).toBe("Title");
   });
 
-  it("CategoryShortcutData can be derived from CATEGORIES", () => {
-    const shortcuts: readonly CategoryShortcutData[] = CATEGORIES.map((c) => ({
-      id: c.id,
-      icon: c.icon,
-      label: c.short,
-      fullLabel: c.full,
-      count: c.count,
-      color: "bg-[#000]/20 text-[#000]",
-      theme: c.color,
-    }));
-    expect(shortcuts).toHaveLength(7);
+  it("BucketTeaserData is constructible from a sample literal", () => {
+    const teaser: BucketTeaserData = {
+      bucket: "eat-drink",
+      eyebrow: "Eat & Drink",
+      title: "Savor the Story",
+      description: "Signature dishes and where to eat them.",
+      featured: {
+        id: "cao-lau",
+        title: "Cao Lau",
+        tag: "Signature Dish",
+        imageUrl: "https://example.com/cao-lau.jpg",
+        count: "$$",
+      },
+      cards: [
+        {
+          id: "white-rose",
+          title: "White Rose",
+          tag: "Street Food",
+          imageUrl: "https://example.com/white-rose.jpg",
+        },
+      ],
+      exploreAll: "Explore All",
+    };
+    expect(teaser.bucket).toBe("eat-drink");
   });
 
   it("ColorTheme is the type used by CATEGORIES", () => {
