@@ -6,16 +6,6 @@ export const experiencesData: ExperiencesData = {
   subtitle: "What to Do",
   description:
     "Handpicked activities and experiences that showcase the best of Hoi An. Find out how to do them yourself or with local guides.",
-  filters: [
-    { label: "All", value: "All" },
-    { label: "Heritage", value: "Heritage Sites" },
-    { label: "Food", value: "Food & Drink" },
-    { label: "Nature", value: "Nature & Outdoors" },
-    { label: "Arts", value: "Arts & Crafts" },
-    { label: "Activities", value: "Activities & Experiences" },
-    { label: "Local Life", value: "Local Life & Markets" },
-    { label: "Stays", value: "Stays & Accommodation" },
-  ],
   items: [
     {
       id: 1,

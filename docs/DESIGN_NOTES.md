@@ -22,7 +22,7 @@ nav item gets its own homepage "mini-hub" — plus 3 utility sections.
 | **Explore** | Heritage sites · Neighborhoods · Nature · Hidden gems · Viewpoints |
 | **Eat & Drink** | Signature dishes · Cafés · Restaurants · Bars · Night market |
 | **Experiences** | Workshops · Festivals · Guided tours · Events this month |
-| **Places to Stay** | Homestays · Boutique hotels · Riverside · Old Town · Resorts |
+| **Places to Stay** | Homestays · Boutique hotels · Riverside · Resorts |
 | **Stories** | Local life · History · Travel Guides · Itineraries |
 
 Naming decision: **"Places to Stay"** (not "Stay Like a Local") —

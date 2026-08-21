@@ -14,8 +14,8 @@ import {
  * is defined once in src/domain/taxonomy.ts. Every section that
  * references a category by its long name ("Heritage Sites",
  * "Food & Drink", …) must agree with that vocabulary. A typo
- * like "Heritage Site" (singular) would silently break the experiences
- * filter cross-reference below.
+ * like "Heritage Site" (singular) would silently break the
+ * experiences item-category cross-reference below.
  */
 
 const FULL_NAMES = CATEGORIES.map((c) => c.full);
@@ -46,16 +46,6 @@ describe("Category cross-references", () => {
     for (const c of CATEGORIES) {
       const card = discoverData.categories.find((d) => d.id === c.id);
       expect(card?.title, `title mismatch for ${c.id}`).toBe(c.full);
-    }
-  });
-
-  it("experiencesData.filters first entry is the 'All' sentinel; rest match category fulls", () => {
-    expect(experiencesData.filters[0].value).toBe("All");
-    const filterValues = experiencesData.filters
-      .slice(1)
-      .map((f) => f.value);
-    for (const c of CATEGORIES) {
-      expect(filterValues).toContain(c.full);
     }
   });
 

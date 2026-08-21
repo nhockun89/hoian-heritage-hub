@@ -17,6 +17,7 @@ describe("BUCKETS vocabulary", () => {
 
   it("every categoryId in a bucket is a known category", () => {
     for (const b of BUCKETS) {
+      expect(b.categoryIds.length, `${b.id} has no categories`).toBeGreaterThan(0);
       for (const cid of b.categoryIds) {
         expect(CATEGORY_BY_ID[cid], `${b.id} → ${cid}`).toBeDefined();
       }
