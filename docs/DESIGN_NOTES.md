@@ -232,6 +232,26 @@ answers "where does this string come from?" — always one source.
 
 ## Changelog
 
+### 2026-08-21 — Homepage on bucket teasers (IMPLEMENTED, homepage-first)
+
+- Navigation, hero pills, and footer sitemap now derive from `BUCKETS`
+  (`src/domain/buckets.ts`); hero pills are the 5 bucket shorts, nav
+  shows hover dropdowns of each bucket's tag sub-items, footer renders
+  the 5 bucket sitemap columns from `BUCKETS` + `TAGS`.
+- Added the reusable `BucketTeaserSection` component + 5 per-bucket
+  teaser data consts (`explore`, `eatDrink`, `stays`, `stories` in
+  `src/data/sections/`; `experiencesTeaserData` appended to
+  `experiences.ts`). App.tsx now renders Hero → 5 bucket teasers →
+  PhotoGallery → Newsletter → Footer.
+- Removed the sections absorbed by buckets: CategoryShortcuts,
+  DiscoverSection, HeritageSection, ThisMonthSection,
+  ExperiencesDirectory, HowToExplore, ItinerarySection,
+  LocalSecretsSection, FeaturedSection, FoodSection (and their data
+  files + orphaned types).
+- Out of scope for this slice (next plan): bucket landing pages
+  (routing), KnowBeforeYouGoSection, tag fields on item data, and the
+  TagFilterBar.
+
 ### 2026-08-20 — Buckets + tag grouping (domain layer)
 
 - `src/domain/buckets.ts` (new): the 5 `BUCKETS` — Explore, Eat & Drink,

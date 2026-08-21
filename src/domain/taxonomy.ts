@@ -3,9 +3,10 @@
  *
  * `CATEGORIES` is the single source of truth for the 7 section categories
  * (Heritage, Food, …, Stays). Every other module that needs a category
- * — Navigation, DiscoverSection, ExperiencesDirectory's filter dropdown,
- * the footer's "Explore" column, the hero's search bar — derives from
- * here. Adding, removing, or renaming a category is a one-file change.
+ * — the discover cards, the experiences filter, and `BUCKETS` (which
+ * groups categories and feeds Navigation, the hero pills, and the
+ * footer sitemap) — derives from here. Adding, removing, or renaming
+ * a category is a one-file change.
  *
  * The `id` is the editorial key (also the slug). The `color` field is
  * one of the four `ColorTheme` values, shared with the database's

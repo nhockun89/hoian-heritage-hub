@@ -14,8 +14,8 @@ import {
  * is defined once in src/domain/taxonomy.ts. Every section that
  * references a category by its long name ("Heritage Sites",
  * "Food & Drink", …) must agree with that vocabulary. A typo
- * like "Heritage Site" (singular) would silently filter to
- * nothing in ExperiencesDirectory.
+ * like "Heritage Site" (singular) would silently break the experiences
+ * filter cross-reference below.
  */
 
 const FULL_NAMES = CATEGORIES.map((c) => c.full);

@@ -71,7 +71,7 @@ npm install
 npm run dev
 ```
 
-Open **http://localhost:5173** in your browser. The page renders all 15 sections from `src/data/sections/` — no DB required.
+Open **http://localhost:5173** in your browser. The page renders the homepage (Navigation, Hero, 5 bucket teasers, PhotoGallery, Newsletter, Footer) from `src/data/sections/` — no DB required.
 
 ### With a local database (optional)
 
@@ -130,28 +130,18 @@ hoian-heritage-hub/
 │   │
 │   ├── assets/                 # Bundled images (hero.png, etc.)
 │   │
-│   ├── components/             # 15 presentational section components
+│   ├── components/             # 7 presentational components
 │   │   ├── Navigation.tsx
 │   │   ├── HeroSection.tsx
-│   │   ├── CategoryShortcuts.tsx
-│   │   ├── HeritageSection.tsx
-│   │   ├── ThisMonthSection.tsx
-│   │   ├── DiscoverSection.tsx
-│   │   ├── HowToExplore.tsx
-│   │   ├── ItinerarySection.tsx
-│   │   ├── ExperiencesDirectory.tsx
-│   │   ├── LocalSecretsSection.tsx
-│   │   ├── FeaturedSection.tsx         # Renders 'bridge' and 'green' variants
-│   │   ├── FoodSection.tsx
+│   │   ├── BucketTeaserSection.tsx    # Rendered 5× (one per bucket)
 │   │   ├── PhotoGallerySection.tsx
 │   │   ├── NewsletterSection.tsx
-│   │   └── Footer.tsx
+│   │   ├── Footer.tsx
+│   │   └── Reveal.tsx                 # Utility: fades children in on scroll
 │   │
 │   ├── data/
-│   │   └── mockData.ts         # All current page content (single source for sections)
-│   │
-│   ├── hooks/
-│   │   └── useScrollReveal.ts  # IntersectionObserver → adds `.is-visible` to `.reveal-on-scroll`
+│   │   ├── mockData.ts         # Legacy shim (re-exports per-section data)
+│   │   └── sections/           # Per-section data files (hero, discover, explore, …)
 │   │
 │   ├── db/
 │   │   ├── index.ts            # Drizzle client bound to DATABASE_URL (postgres-js)
@@ -175,10 +165,17 @@ hoian-heritage-hub/
 │       └── 00006_tag_type_update.sql
 │
 ├── tests/
-│   └── db/                     # Vitest suites for the data layer
-│       ├── schema.test.ts
-│       ├── queries.test.ts
-│       └── validations.test.ts
+│   ├── data/                   # Cross-section + bucket-teaser invariants
+│   │   ├── bucketTeasers.test.ts
+│   │   └── sections.test.ts
+│   ├── db/                     # Schema, vocabulary, Zod validation
+│   │   ├── schema.test.ts
+│   │   ├── validations.test.ts
+│   │   └── vocabulary.test.ts
+│   └── domain/                # Taxonomy, buckets, types
+│       ├── buckets.test.ts
+│       ├── taxonomy.test.ts
+│       └── types.test.ts
 │
 └── research-data-templates/    # Authoring templates for content contributors
     ├── v1/                     # Legacy: combined .docx + .xlsx
@@ -266,7 +263,7 @@ The `ContentJson` discriminated union in `src/db/types.ts` matches the Zod schem
 npm test              # one-shot run (CI)
 ```
 
-Test files live in `tests/db/` and exercise the data layer only (schema exports, query construction, Zod validation). The frontend currently has no test suite; add Vitest + Testing Library as components are wired to live data.
+Test files live in `tests/db/`, `tests/data/`, and `tests/domain/`, exercising the data and domain layers (schema, vocabulary, Zod validation, cross-section invariants, bucket teasers, taxonomy, buckets, types). There is no component-level test suite yet; add Vitest + Testing Library as components are wired to live data.
 
 ---
 

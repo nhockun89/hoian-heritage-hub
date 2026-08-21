@@ -8,14 +8,14 @@ If you've just cloned the repo, start with [README.md](./README.md) for setup, t
 
 ## 1. The Mental Model in 30 Seconds
 
-The app is a single long-scroll landing page about Hoi An. It's composed of ~15 **section components** that all read from a single **`mockData.ts`** file. Behind the scenes, a **typed PostgreSQL schema** (Drizzle + Supabase) is fully defined and tested — but components haven't been wired to it yet.
+The app is a single long-scroll landing page about Hoi An. It's composed of 7 presentational components (Navigation, Hero, 5 bucket teasers via the reusable `BucketTeaserSection`, PhotoGallery, Newsletter, Footer) that read from per-section data files in **`src/data/sections/`** (`mockData.ts` remains as a legacy shim). Behind the scenes, a **typed PostgreSQL schema** (Drizzle + Supabase) is fully defined and tested — but components haven't been wired to it yet.
 
 ```
-Browser  →  src/components/*Section.tsx  →  src/data/mockData.ts
-                                              ↑
-                                          (will be replaced by)
-                                              ↓
-                                       src/db/* + Supabase
+Browser  →  src/components/*.tsx  →  src/data/sections/*.ts
+                                       ↑
+                                   (will be replaced by)
+                                       ↓
+                                    src/db/* + Supabase
 ```
 
 There are **three TypeScript projects** in this repo (see `tsconfig.json`):
@@ -36,33 +36,33 @@ Reading `src/App.tsx` top to bottom:
 
 | Order | Component                | Purpose                                                                | Data source              |
 | ----- | ------------------------ | ---------------------------------------------------------------------- | ------------------------ |
-| 1     | `Navigation`             | Sticky header, hides/reveals style on scroll                           | inline                   |
-| 2     | `HeroSection`            | Headline, subhead, search-by-category bar, hero image                  | `heroData`               |
-| 3     | `CategoryShortcuts`      | 7 pill shortcuts to category landing pages                             | `categoryShortcuts`      |
-| 4     | `HeritageSection`        | Editorial blurb about Hoi An's cultural fusion                        | `heritageData`           |
-| 5     | `ThisMonthSection`       | Seasonal events & best-time-to-visit cards                             | `thisMonthData.items`    |
-| 6     | `DiscoverSection`        | Visual grid of all 7 categories (image + count + CTA)                  | `discoverData.categories`|
-| 7     | `HowToExplore`           | 4-step process (Discover → Plan → Experience → Share)                  | `howToExploreData.steps` |
-| 8     | `ItinerarySection`       | Tabbed 24h / Weekend / Rainy-day timelines                            | `itineraryData.days`     |
-| 9     | `ExperiencesDirectory`   | Filterable card grid of ~12 activities, each with `howTo` instructions | `experiencesData.items`  |
-| 10    | `LocalSecretsSection`    | 6 insider tips attributed to local friends                             | `localSecretsData.secrets`|
-| 11    | `FeaturedSection`        | Two long-form features (Japanese Bridge / Coconut Forest)             | `featuredData`           |
-| 12    | `FoodSection`            | Editorial cards about signature dishes                                | `foodData.items`         |
-| 13    | `PhotoGallerySection`    | Categorized mood-board gallery (All / Lanterns / Streets / …)         | `photoGalleryData.photos`|
-| 14    | `NewsletterSection`      | Email capture for monthly insider guide                                | `newsletterData`         |
-| 15    | `Footer`                 | Site map, contact, social, popular tags                                | `footerData`             |
+| 1     | `Navigation`             | Sticky header with hover dropdowns of each bucket's tag sub-items     | `BUCKETS` + `TAGS`       |
+| 2     | `HeroSection`            | Headline, 5 bucket quick-jump pills, search bar, hero image           | `heroData`               |
+| 3     | `BucketTeaserSection`    | Explore bucket teaser (highlight cards + "Explore All")               | `exploreTeaserData`      |
+| 4     | `BucketTeaserSection`    | Eat & Drink bucket teaser                                              | `eatDrinkTeaserData`     |
+| 5     | `BucketTeaserSection`    | Experiences bucket teaser                                              | `experiencesTeaserData`  |
+| 6     | `BucketTeaserSection`    | Places to Stay bucket teaser                                           | `staysTeaserData`        |
+| 7     | `BucketTeaserSection`    | Stories bucket teaser                                                  | `storiesTeaserData`      |
+| 8     | `PhotoGallerySection`    | Categorized mood-board gallery (All / Lanterns / Streets / …)         | `photoGalleryData.photos`|
+| 9     | `NewsletterSection`      | Email capture for monthly insider guide                                | `newsletterData`         |
+| 10    | `Footer`                 | 5 bucket sitemap columns + contact + social                            | `footerData`             |
 
-All sections are pure presentational — none of them fetch. When you wire a section to the DB, drop the import from `mockData.ts` and replace it with a query result.
+`BucketTeaserSection` is one reusable component rendered 5 times with
+different per-bucket teaser data. `Reveal` (a utility wrapper that
+fades children in on scroll via its own `IntersectionObserver`) is
+not a section and isn't listed above.
+
+All sections are pure presentational — none of them fetch. When you wire a section to the DB, drop the import from `src/data/sections/` and replace it with a query result.
 
 ---
 
 ## 3. Where to Make Common Changes
 
 ### "I want to edit the hero copy"
-→ `src/data/mockData.ts` → `heroData` object.
+→ `src/data/sections/hero.ts` → `heroData` object.
 
 ### "I want to add a new category"
-1. `src/data/mockData.ts` → add to `categoryShortcuts` and `discoverData.categories`.
+1. `src/domain/taxonomy.ts` → add an entry to `CATEGORIES` (the single source of truth). `discoverData.categories` in `src/data/sections/discover.ts` and the experiences filter derive from it.
 2. The color theme must be one of `heritage | food | nature | activity` (see [Theming](./README.md#theming)).
 3. If you have a DB-backed category, also add a row in `supabase/migrations/00002_seed_data.sql` (or a new migration).
 
@@ -74,7 +74,7 @@ All sections are pure presentational — none of them fetch. When you wire a sec
 
 ### "I want to add a new section"
 1. Create `src/components/MyNewSection.tsx`. Default-export a component.
-2. Add the data shape to `src/data/mockData.ts`.
+2. Add the data shape to a new file under `src/data/sections/` (and re-export from `src/data/sections/index.ts`).
 3. Import + render it inside `<main>` in `src/App.tsx`.
 
 ### "I want to read from the database instead of mock data"
