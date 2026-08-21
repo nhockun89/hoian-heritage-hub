@@ -1,21 +1,17 @@
 import type { FooterData } from "../../domain/types";
+import { BUCKETS } from "../../domain/buckets";
+import { findTagById } from "../../domain/tags";
+
+const bucketColumns: FooterData["columns"] = BUCKETS.map((b) => ({
+  title: b.short,
+  links: b.subItemTagIds.map((id) => findTagById(id)?.name ?? id),
+}));
 
 export const footerData: FooterData = {
   brand: "Hoi An Heritage",
   copyright: `© ${new Date().getFullYear()} Hoi An Heritage. Made for wanderers, by wanderers.`,
   columns: [
-    {
-      title: "Explore",
-      links: [
-        "Heritage Sites",
-        "Food & Drink",
-        "Nature & Outdoors",
-        "Arts & Crafts",
-        "Activities & Experiences",
-        "Local Life & Markets",
-        "Stays & Accommodation",
-      ],
-    },
+    ...bucketColumns,
     {
       title: "Plan",
       links: ["24-Hour Itinerary", "Weekend Guide", "Before You Go", "Local Secrets"],

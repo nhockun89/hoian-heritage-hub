@@ -41,7 +41,7 @@ export default function Footer() {
       </div>
 
       {/* Main Footer */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop py-16">
+      <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-gutter px-margin-desktop py-16">
         <div className="md:col-span-1">
           <span className="font-headline text-headline text-tertiary mb-6 block">
             {footerData.brand}

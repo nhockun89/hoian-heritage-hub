@@ -1,7 +1,8 @@
 import { describe, it, expect } from "vitest";
 import { CATEGORIES } from "@/domain/taxonomy";
+import { BUCKETS } from "@/domain/buckets";
+import { findTagById } from "@/domain/tags";
 import {
-  categoryShortcuts,
   discoverData,
   experiencesData,
   footerData,
@@ -21,20 +22,11 @@ const FULL_NAMES = CATEGORIES.map((c) => c.full);
 const SHORT_NAMES = CATEGORIES.map((c) => c.short);
 
 describe("Category cross-references", () => {
-  it("categoryShortcuts covers all 7 categories", () => {
-    expect(categoryShortcuts).toHaveLength(7);
-    for (const c of CATEGORIES) {
-      const found = categoryShortcuts.find((s) => s.id === c.id);
-      expect(found, `shortcut missing for ${c.id}`).toBeDefined();
-      expect(found?.fullLabel).toBe(c.full);
-    }
-  });
-
-  it("heroData.searchCategories is ['All', ...all 7 category full names]", () => {
+  it("heroData.searchCategories is ['All', ...all 5 bucket shorts]", () => {
     const [, ...rest] = heroData.searchCategories;
-    expect(rest).toHaveLength(7);
-    for (const c of CATEGORIES) {
-      expect(rest).toContain(c.full);
+    expect(rest).toHaveLength(5);
+    for (const b of BUCKETS) {
+      expect(rest).toContain(b.short);
     }
   });
 
@@ -77,11 +69,15 @@ describe("Category cross-references", () => {
     }
   });
 
-  it("footer 'Explore' column links are the 7 category fulls", () => {
-    const exploreCol = footerData.columns.find((c) => c.title === "Explore");
-    expect(exploreCol?.links).toHaveLength(7);
-    for (const c of CATEGORIES) {
-      expect(exploreCol?.links).toContain(c.full);
+  it("footer has 5 bucket sitemap columns derived from BUCKETS", () => {
+    const withLinks = (
+      c: (typeof footerData.columns)[number],
+    ): c is (typeof footerData.columns)[number] & { links: readonly string[] } =>
+      Array.isArray((c as { links?: unknown }).links);
+    for (const b of BUCKETS) {
+      const col = footerData.columns.find((c) => c.title === b.short && withLinks(c));
+      expect(col, `missing footer column for ${b.id}`).toBeDefined();
+      expect(col?.links).toEqual(b.subItemTagIds.map((id) => findTagById(id)?.name));
     }
   });
 
