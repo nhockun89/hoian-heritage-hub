@@ -9,10 +9,7 @@
  *
  * Bucket teasers (Explore, Eat & Drink, Experiences, Places to
  * Stay, Stories) conform to `BucketTeaserData` — see
- * `src/domain/types.ts`. They are the new homepage section shape;
- * the legacy `categoryShortcuts` / `heritageData` /
- * `howToExploreData` / `foodData` exports remain here until the
- * components that consume them are deleted in Task 7+8.
+ * `src/domain/types.ts`. They are the homepage section shape.
  *
  * `src/data/mockData.ts` is the legacy shim: components that
  * still `import { heroData } from "../data/mockData"` keep
@@ -20,17 +17,13 @@
  */
 
 export { heroData } from "./hero";
-export { categoryShortcuts } from "./categoryShortcuts";
-export { heritageData } from "./heritage";
 export { thisMonthData } from "./thisMonth";
 export { discoverData } from "./discover";
-export { howToExploreData } from "./howToExplore";
 export { experiencesData, experiencesTeaserData } from "./experiences";
 export { itineraryData } from "./itinerary";
 export { localSecretsData } from "./localSecrets";
 export { photoGalleryData } from "./photoGallery";
 export { featuredData } from "./featured";
-export { foodData } from "./food";
 export { newsletterData } from "./newsletter";
 export { footerData } from "./footer";
 export { exploreTeaserData } from "./explore";

@@ -39,20 +39,7 @@ export interface HeroData {
   readonly searchCategories: readonly string[];
 }
 
-// === Category shortcuts & discover ===
-
-export interface CategoryShortcutData {
-  readonly id: CategoryId;
-  readonly icon: IconName;
-  readonly label: string;
-  readonly fullLabel: string;
-  readonly count: number;
-  /** Tailwind class string for the swatch. See
-   * CategoryShortcutRow in src/data/sections/categoryShortcuts.ts
-   * for the migration TODO. */
-  readonly color: string;
-  readonly theme: ColorTheme;
-}
+// === Discover ===
 
 export interface DiscoverCategoryData {
   readonly id: CategoryId;
@@ -92,30 +79,6 @@ export interface ThisMonthData {
   readonly title: string;
   readonly description: string;
   readonly items: readonly ThisMonthItemData[];
-}
-
-// === Heritage blurb ===
-
-export interface HeritageData {
-  readonly subtitle: string;
-  readonly title: string;
-  readonly description: string;
-}
-
-// === How to Explore ===
-
-export interface HowToExploreStepData {
-  readonly number: string;
-  readonly icon: IconName;
-  readonly title: string;
-  readonly description: string;
-}
-
-export interface HowToExploreData {
-  readonly title: string;
-  readonly subtitle: string;
-  readonly description: string;
-  readonly steps: readonly HowToExploreStepData[];
 }
 
 // === Experiences directory ===
@@ -203,26 +166,6 @@ export interface FeaturedData {
   readonly cta?: string;
   readonly images?: readonly string[];
   readonly variant: FeaturedVariant;
-}
-
-// === Food ===
-
-export interface FoodItemData {
-  readonly name: string;
-  readonly description: string;
-  readonly imageUrl: string;
-  readonly price: "$" | "$$" | "$$$";
-  readonly cuisine: string;
-  readonly location: string;
-  readonly neighborhood: string;
-  readonly cta: string;
-}
-
-export interface FoodData {
-  readonly subtitle: string;
-  readonly title: string;
-  readonly description: string;
-  readonly items: readonly FoodItemData[];
 }
 
 // === Photo gallery ===

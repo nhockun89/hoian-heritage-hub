@@ -1,18 +1,16 @@
 import Navigation from './components/Navigation';
 import HeroSection from './components/HeroSection';
-import CategoryShortcuts from './components/CategoryShortcuts';
-import HeritageSection from './components/HeritageSection';
-import ThisMonthSection from './components/ThisMonthSection';
-import DiscoverSection from './components/DiscoverSection';
-import HowToExplore from './components/HowToExplore';
-import ItinerarySection from './components/ItinerarySection';
-import ExperiencesDirectory from './components/ExperiencesDirectory';
-import LocalSecretsSection from './components/LocalSecretsSection';
-import FeaturedSection from './components/FeaturedSection';
-import FoodSection from './components/FoodSection';
+import BucketTeaserSection from './components/BucketTeaserSection';
 import PhotoGallerySection from './components/PhotoGallerySection';
 import NewsletterSection from './components/NewsletterSection';
 import Footer from './components/Footer';
+import {
+  exploreTeaserData,
+  eatDrinkTeaserData,
+  experiencesTeaserData,
+  staysTeaserData,
+  storiesTeaserData,
+} from './data/sections';
 
 function App() {
   return (
@@ -20,17 +18,11 @@ function App() {
       <Navigation />
       <main>
         <HeroSection />
-        <CategoryShortcuts />
-        <HeritageSection />
-        <ThisMonthSection />
-        <DiscoverSection />
-        <HowToExplore />
-        <ItinerarySection />
-        <ExperiencesDirectory />
-        <LocalSecretsSection />
-        <FeaturedSection variant="bridge" />
-        <FeaturedSection variant="green" />
-        <FoodSection />
+        <BucketTeaserSection data={exploreTeaserData} />
+        <BucketTeaserSection data={eatDrinkTeaserData} />
+        <BucketTeaserSection data={experiencesTeaserData} />
+        <BucketTeaserSection data={staysTeaserData} />
+        <BucketTeaserSection data={storiesTeaserData} />
         <PhotoGallerySection />
         <NewsletterSection />
       </main>

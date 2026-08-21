@@ -12,17 +12,13 @@
 
 export {
   heroData,
-  categoryShortcuts,
-  heritageData,
   thisMonthData,
   discoverData,
-  howToExploreData,
   experiencesData,
   itineraryData,
   localSecretsData,
   photoGalleryData,
   featuredData,
-  foodData,
   newsletterData,
   footerData,
 } from "./sections";
