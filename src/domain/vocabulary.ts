@@ -25,6 +25,26 @@ export type ColorTheme = (typeof COLOR_THEMES)[number];
 export const ERA_VALUES = ["1800s", "1900s", "colonial", "pre-war", "present"] as const;
 export type EraValue = (typeof ERA_VALUES)[number];
 
+/**
+ * The 4 tag types. `tags.type` in the database is constrained by
+ * `tags_type_check` (supabase/migrations/00006_tag_type_update.sql)
+ * which the snapshot test (tests/db/vocabulary.test.ts) asserts
+ * stays in sync with this constant.
+ *
+ * Semantics:
+ * - `theme`        — vibe & cultural angle (hidden-gem, viewpoints, unesco)
+ * - `era`          — time period (derived from ERA_VALUES)
+ * - `feature`      — offering & attributes (cafes, workshops, family-friendly)
+ * - `neighborhood` — where in Hoi An (old-town, an-hoi, cam-thanh, an-bang)
+ */
+export const TAG_TYPES = [
+  "theme",
+  "era",
+  "feature",
+  "neighborhood",
+] as const;
+export type TagType = (typeof TAG_TYPES)[number];
+
 export const PLACE_CONTENT_TYPES = [
   "history",
   "comparison",
@@ -71,11 +91,12 @@ export type SubmissionStatus = (typeof SUBMISSION_STATUSES)[number];
  * constraint to include the new value; update the array here.
  */
 export const SQL_CHECK_LOCATIONS = {
-  COLOR_THEMES: "00001_initial_schema.sql",
+  COLOR_THEMES: "00005_category_taxonomy_update.sql",
   PLACE_CONTENT_TYPES: "00001_initial_schema.sql",
   MEDIA_TYPES: "00001_initial_schema.sql",
   SUBMISSION_TYPES: "00001_initial_schema.sql",
   SUBMISSION_STATUSES: "00001_initial_schema.sql",
+  TAG_TYPES: "00006_tag_type_update.sql",
   // ERA_VALUES is intentionally absent — there is no SQL CHECK
   // for `era` in the current schema (see ADR-0001 in the docs
   // folder, when written). The Zod enum is the only constraint.

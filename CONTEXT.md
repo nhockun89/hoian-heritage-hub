@@ -21,8 +21,10 @@ entry has an editorial `id`, a `short` label, a `full` long-form label,
 an `icon` codepoint, a `color` (one of the four ColorThemes), and an
 editorial `count`. The single source of truth is `CATEGORIES` in
 `src/domain/taxonomy.ts`; every section that needs a category reads
-from it.
-_Avoid_: category list, tag list.
+from it. The taxonomy is the *data* axis — a place always has exactly
+one category. The 5 Buckets group the 7 for browsing; they never
+replace a category (see Bucket).
+_Avoid_: category list, tag list, bucket.
 
 **ColorTheme**:
 A 4-value visual theme (`heritage | food | nature | activity`). The
@@ -37,13 +39,32 @@ _Avoid_: palette, theme (overloaded with Tailwind themes), style.
 **Vocabulary**:
 A canonical `as const` array of string literals that constrains a
 database column. Every enum that the database CHECKs lives here
-(COLOR_THEMES, ERA_VALUES, PLACE_CONTENT_TYPES, MEDIA_TYPES,
+(COLOR_THEMES, ERA_VALUES, TAG_TYPES, PLACE_CONTENT_TYPES, MEDIA_TYPES,
 SUBMISSION_TYPES, SUBMISSION_STATUSES). Zod enums in
 `src/db/validations.ts` are derived from these constants; SQL CHECKs
 in `supabase/migrations/` are downstream artifacts verified by
 `tests/db/vocabulary.test.ts`.
 _Avoid_: enum (overloaded with TypeScript's `enum` keyword),
 constant.
+
+**Tag**:
+A facet attached to a place through the `place_tags` junction table
+(many-to-many). Four TagTypes: `theme` (vibe: hidden-gem, unesco),
+`era` (time period), `feature` (offering: cafes, workshops), and
+`neighborhood` (where: old-town, cam-thanh). Tags power filtering —
+chips, dropdowns, `?tag=` URLs — and the bucket sub-items. The
+canonical list is planned as `TAGS` in `src/domain/tags.ts`; today
+tags exist only as DB rows and the footer's `popularTags` display
+text.
+_Avoid_: label, keyword, filter.
+
+**TagType**:
+A 4-value enum constraining `tags.type` (`theme | era | feature |
+neighborhood`; `neighborhood` added in migration 00006). Single
+source: `TAG_TYPES` in `src/domain/vocabulary.ts`, mirrored by the
+`tags_type_check` SQL CHECK and verified by
+`tests/db/vocabulary.test.ts`.
+_Avoid_: tag category, tag kind.
 
 **Content type**:
 A 5-value enum that constrains `place_contents.type` (`history`,
@@ -90,6 +111,12 @@ _Avoid_: live count, db count.
 - A **Section data** const may reference zero or more entries from
   the **Taxonomy**.
 - The **Taxonomy** assigns each entry a **ColorTheme**.
+- A **Bucket** groups zero or more **Taxonomy** entries and references
+  **Tags** for its sub-items.
+- A **Tag** has exactly one **TagType**, a **Vocabulary** constant also
+  enforced by a SQL CHECK.
+- A place row carries one **Taxonomy** category (data axis) and may
+  carry many **Tags** (cross-cutting facets).
 - The **ColorTheme** palette and the **Vocabulary** for `color_theme`
   are the same set of 4 values; the seam is the SQL ↔ Zod ↔ TS
   agreement test.
@@ -117,6 +144,16 @@ _Avoid_: live count, db count.
 > when it scrolls into view. There's no global mutation observer
 > — the previous `useScrollReveal` hook ran `querySelectorAll`
 > on every DOM change, which was a smell."
+
+> **Dev:** "The nav shows 5 buckets but the taxonomy has 7 categories —
+> did we merge two away?"
+>
+> **Domain expert:** "No — the 7 are the *data* classification and stay
+> untouched (schema, filters, counts all hang off them). The 5 buckets
+> are the *browse* layer: each groups categories and adds tag sub-items.
+> `arts` is folded into Experiences' workshops and `local-life` splits
+> across Stories (local life) and Eat & Drink (night market), but every
+> place still keeps exactly one category as its filter axis."
 
 ## Flagged ambiguities
 

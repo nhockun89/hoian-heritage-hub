@@ -23,6 +23,7 @@ import {
   PLACE_CONTENT_TYPES,
   SUBMISSION_STATUSES,
   SUBMISSION_TYPES,
+  TAG_TYPES,
 } from "../domain/vocabulary";
 
 export const colorThemeEnum = z.enum(
@@ -30,6 +31,9 @@ export const colorThemeEnum = z.enum(
 );
 export const eraEnumSchema = z.enum(
   ERA_VALUES as unknown as [string, ...string[]],
+);
+export const tagTypeSchema = z.enum(
+  TAG_TYPES as unknown as [string, ...string[]],
 );
 export const placeContentTypeSchema = z.enum(
   PLACE_CONTENT_TYPES as unknown as [string, ...string[]],

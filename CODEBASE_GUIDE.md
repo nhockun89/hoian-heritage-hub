@@ -94,7 +94,7 @@ Eleven tables. Read it as three groups:
 **Lookup tables (text PKs)**
 - `locations` — destinations (start with `hoian`)
 - `categories` — 7 top-level categories, with a `color_theme` CHECK constraint
-- `tags` — themes, eras, features; `(type)` CHECK in `('theme', 'era', 'feature')`
+- `tags` — themes, eras, features, neighborhoods; `(type)` CHECK in `('theme', 'era', 'feature', 'neighborhood')` (00006)
 
 **Content tables (uuid PKs)**
 - `places` — the core entity. Belongs to a `location` and a `category`. Has lat/lng, SEO meta, `published` flag, `sort_order`.
@@ -146,12 +146,13 @@ Three things:
 | `00003_triggers_and_guards.sql`       | Triggers (e.g. `updated_at` maintenance) and CHECK guards    |
 | `00004_rls_policies.sql`              | Row-Level Security policies                                  |
 | `00005_category_taxonomy_update.sql`  | Refined the category taxonomy                                |
+| `00006_tag_type_update.sql`           | Added `neighborhood` tag type + 6 neighborhood seed tags      |
 
 **Order matters.** Apply them in numeric order, or use `supabase db reset` (local) which replays them from scratch.
 
 **To add a new migration:**
 
-1. Create `supabase/migrations/00006_your_change.sql`.
+1. Create `supabase/migrations/00007_your_change.sql`.
 2. Apply it: `supabase db reset` (local) or `psql $DATABASE_URL -f …` (remote).
 3. If you changed a table, update `src/db/schema.ts` to match — and consider regenerating types with `drizzle-kit generate` to compare.
 4. Add or update a test in `tests/db/`.

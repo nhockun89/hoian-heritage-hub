@@ -166,12 +166,13 @@ hoian-heritage-hub/
 │       └── utils.ts            # slugify, eraDisplayName, enum re-exports
 │
 ├── supabase/
-│   └── migrations/             # 5 hand-written SQL files (see Database & Migrations)
+│   └── migrations/             # 6 hand-written SQL files (see Database & Migrations)
 │       ├── 00001_initial_schema.sql
 │       ├── 00002_seed_data.sql
 │       ├── 00003_triggers_and_guards.sql
 │       ├── 00004_rls_policies.sql
-│       └── 00005_category_taxonomy_update.sql
+│       ├── 00005_category_taxonomy_update.sql
+│       └── 00006_tag_type_update.sql
 │
 ├── tests/
 │   └── db/                     # Vitest suites for the data layer

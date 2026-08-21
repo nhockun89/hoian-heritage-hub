@@ -8,6 +8,7 @@ import {
   PLACE_CONTENT_TYPES,
   SUBMISSION_STATUSES,
   SUBMISSION_TYPES,
+  TAG_TYPES,
   SQL_CHECK_LOCATIONS,
 } from "@/domain/vocabulary";
 
@@ -20,7 +21,26 @@ import {
  *
  * The contract is: the constant is the source of truth; the SQL
  * CHECK is a downstream artifact. The test enforces the contract.
+ *
+ * Each constant's CHECK constraint may live in a different migration
+ * file (e.g. COLOR_THEMES was moved to 00005 when the category
+ * taxonomy was rewritten). `SQL_CHECK_LOCATIONS` maps each constant
+ * to the file that currently holds its CHECK; the reads below use
+ * that mapping rather than assuming all checks live in 00001.
  */
+
+const CHECK_AGREEMENTS: ReadonlyArray<{
+  readonly constant: readonly string[];
+  readonly checkName: string;
+  readonly filename: string;
+}> = [
+  { constant: COLOR_THEMES, checkName: "categories_color_theme_check", filename: SQL_CHECK_LOCATIONS.COLOR_THEMES },
+  { constant: PLACE_CONTENT_TYPES, checkName: "place_contents_type_check", filename: SQL_CHECK_LOCATIONS.PLACE_CONTENT_TYPES },
+  { constant: MEDIA_TYPES, checkName: "place_media_type_check", filename: SQL_CHECK_LOCATIONS.MEDIA_TYPES },
+  { constant: SUBMISSION_TYPES, checkName: "submissions_type_check", filename: SQL_CHECK_LOCATIONS.SUBMISSION_TYPES },
+  { constant: SUBMISSION_STATUSES, checkName: "submissions_status_check", filename: SQL_CHECK_LOCATIONS.SUBMISSION_STATUSES },
+  { constant: TAG_TYPES, checkName: "tags_type_check", filename: SQL_CHECK_LOCATIONS.TAG_TYPES },
+];
 
 function readMigration(filename: string): string {
   return readFileSync(
@@ -42,46 +62,18 @@ function extractCheckValues(sql: string, checkName: string): string[] {
 }
 
 describe("Vocabulary ↔ SQL CHECK agreement", () => {
-  const migration = readMigration(SQL_CHECK_LOCATIONS.COLOR_THEMES);
-
-  it("COLOR_THEMES matches categories_color_theme_check", () => {
-    const sqlValues = extractCheckValues(
-      migration,
-      "categories_color_theme_check",
-    );
-    expect([...COLOR_THEMES].sort()).toEqual([...sqlValues].sort());
-  });
-
-  it("PLACE_CONTENT_TYPES matches place_contents_type_check", () => {
-    const sqlValues = extractCheckValues(
-      migration,
-      "place_contents_type_check",
-    );
-    expect([...PLACE_CONTENT_TYPES].sort()).toEqual([...sqlValues].sort());
-  });
-
-  it("MEDIA_TYPES matches place_media_type_check", () => {
-    const sqlValues = extractCheckValues(
-      migration,
-      "place_media_type_check",
-    );
-    expect([...MEDIA_TYPES].sort()).toEqual([...sqlValues].sort());
-  });
-
-  it("SUBMISSION_TYPES matches submissions_type_check", () => {
-    const sqlValues = extractCheckValues(
-      migration,
-      "submissions_type_check",
-    );
-    expect([...SUBMISSION_TYPES].sort()).toEqual([...sqlValues].sort());
-  });
-
-  it("SUBMISSION_STATUSES matches submissions_status_check", () => {
-    const sqlValues = extractCheckValues(
-      migration,
-      "submissions_status_check",
-    );
-    expect([...SUBMISSION_STATUSES].sort()).toEqual([...sqlValues].sort());
+  it.each(CHECK_AGREEMENTS.map(({ constant, checkName, filename }) => [
+    checkName,
+    constant,
+    readMigration(filename),
+  ]))("%s matches its SQL CHECK constraint", (_checkName, constant, migration) => {
+    const _name = _checkName as string;
+    const _migration = migration as string;
+    const _constant = constant as readonly string[];
+    const checkName = _name.replace(/_check$/, "");
+    const sqlValues = extractCheckValues(_migration, _name);
+    expect([..._constant].sort()).toEqual([...sqlValues].sort());
+    expect(checkName.length).toBeGreaterThan(0);
   });
 });
 
@@ -93,6 +85,7 @@ describe("Vocabulary consistency", () => {
     expect(PLACE_CONTENT_TYPES.length).toBeGreaterThan(0);
     expect(SUBMISSION_TYPES.length).toBeGreaterThan(0);
     expect(SUBMISSION_STATUSES.length).toBeGreaterThan(0);
+    expect(TAG_TYPES.length).toBeGreaterThan(0);
   });
 
   it("every constant has unique values", () => {
@@ -103,6 +96,7 @@ describe("Vocabulary consistency", () => {
       PLACE_CONTENT_TYPES,
       SUBMISSION_TYPES,
       SUBMISSION_STATUSES,
+      TAG_TYPES,
     ]) {
       expect(new Set(arr).size).toBe(arr.length);
     }
@@ -121,6 +115,13 @@ describe("Zod validators agree with vocabulary constants", () => {
     const { eraEnumSchema } = await import("@/db/validations");
     for (const v of ERA_VALUES) {
       expect(eraEnumSchema.safeParse(v).success).toBe(true);
+    }
+  });
+
+  it("every value in TAG_TYPES is accepted by tagTypeSchema", async () => {
+    const { tagTypeSchema } = await import("@/db/validations");
+    for (const v of TAG_TYPES) {
+      expect(tagTypeSchema.safeParse(v).success).toBe(true);
     }
   });
 

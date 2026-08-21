@@ -1,0 +1,319 @@
+Absolutely. For Wanderlust, I’d separate buckets from tags:
+	•	Buckets = broad, stable ways to organize content.
+	•	Tags = flexible attributes that can overlap across places, foods, and experiences.
+That distinction will keep the site from becoming cluttered as you add more content.
+1. Explore
+This should be the broadest destination-discovery section: Where should I go? What is worth discovering?
+Possible buckets
+	•	Heritage & History
+	•	Ancient Town
+	•	Architecture
+	•	Temples & Shrines
+	•	Museums
+	•	Markets
+	•	Villages
+	•	Countryside
+	•	Nature & Landscapes
+	•	Beaches
+	•	Islands
+	•	Rivers & Waterways
+	•	Hidden Gems
+	•	Scenic Spots
+	•	Photography Spots
+	•	Neighborhoods
+	•	Local Life
+	•	Cultural Sites
+Useful tags
+Atmosphere
+	•	Quiet
+	•	Peaceful
+	•	Lively
+	•	Authentic
+	•	Charming
+	•	Atmospheric
+	•	Local Favorite
+	•	Off the Beaten Path
+Scenery
+	•	Riverside
+	•	Rice Fields
+	•	Garden
+	•	Beach
+	•	River
+	•	Sunset
+	•	Sunrise
+	•	Lanterns
+	•	Greenery
+Discovery
+	•	Hidden Gem
+	•	Must See
+	•	Underrated
+	•	Iconic
+	•	Local Secret
+	•	Worth the Walk
+Practical
+	•	Free
+	•	Short Visit
+	•	Half Day
+	•	Family Friendly
+	•	Wheelchair Accessible
+	•	Pet Friendly
+
+2. Eat & Drink
+This should answer two different questions:
+What should I eat?Where should I eat it?
+Possible buckets
+Food
+	•	Local Specialties
+	•	Must-Try Dishes
+	•	Street Food
+	•	Breakfast
+	•	Lunch
+	•	Dinner
+	•	Desserts
+	•	Seafood
+	•	Vegetarian
+	•	Vegan
+Drink
+	•	Coffee
+	•	Vietnamese Coffee
+	•	Tea
+	•	Fresh Juice
+	•	Cocktails
+	•	Craft Beer
+	•	Local Drinks
+Places
+	•	Local Restaurants
+	•	Street Food Stalls
+	•	Cafés
+	•	Bakeries
+	•	Bars
+	•	Fine Dining
+	•	Markets
+	•	Riverside Dining
+Useful tags
+Vibe
+	•	Quiet
+	•	Relaxing
+	•	Lively
+	•	Romantic
+	•	Local
+	•	Casual
+	•	Elegant
+View
+	•	Rice Fields
+	•	Riverside
+	•	Rooftop
+	•	Garden
+	•	Ancient Town
+	•	Sunset
+	•	Beach
+Occasion
+	•	Breakfast
+	•	Date Night
+	•	Family
+	•	Solo
+	•	Work Friendly
+	•	Late Night
+Food characteristics
+	•	Spicy
+	•	Sweet
+	•	Savory
+	•	Traditional
+	•	Healthy
+	•	Vegetarian
+	•	Vegan
+	•	Local Favorite
+Price
+	•	$ — Budget
+
+3. Experiences
+This is "What can I actually do?"
+I would make this broader than conventional "activities." Experiences should include things where the traveler participates, learns, creates, or connects.
+Possible buckets
+	•	Local Activities
+	•	Cultural Experiences
+	•	Workshops
+	•	Arts & Crafts
+	•	Cooking & Food
+	•	Cycling
+	•	Walking
+	•	Boat & Water
+	•	Nature Experiences
+	•	Wellness & Spa
+	•	Night Experiences
+	•	Photography
+	•	Shopping Experiences
+	•	Festivals & Events
+	•	Family Activities
+	•	Day Trips
+	•	Adventure
+Hoi An-specific examples
+	•	Lantern Making
+	•	Cooking Class
+	•	Basket Boat
+	•	River Cruise
+	•	Fishing
+	•	Rice Farming
+	•	Tailoring
+	•	Pottery
+	•	Farming
+	•	Cycling Through Villages
+	•	Vietnamese Coffee Making
+	•	Local Market Visit
+	•	Traditional Performance
+Useful tags
+Intensity
+	•	Relaxing
+	•	Active
+	•	Adventurous
+	•	Slow Travel
+Duration
+	•	30 min
+	•	1–2 hours
+	•	Half Day
+	•	Full Day
+Who it's for
+	•	Solo
+	•	Couple
+	•	Family
+	•	Kids
+	•	Group
+Time
+	•	Morning
+	•	Afternoon
+	•	Sunset
+	•	Evening
+	•	Night
+	•	Rainy Day
+Style
+	•	Local
+	•	Authentic
+	•	Hands-on
+	•	Educational
+	•	Creative
+	•	Social
+	•	Private
+
+4. Places to Stay
+Since Wanderlust isn't a hotel-booking site, I wouldn't make this a generic hotel directory.
+Instead, focus on "Where would I enjoy staying?"
+Possible buckets
+	•	Boutique Hotels
+	•	Heritage Hotels
+	•	Homestays
+	•	Guesthouses
+	•	Villas
+	•	Resorts
+	•	Eco Stays
+	•	Luxury Stays
+	•	Budget Stays
+	•	Family Stays
+	•	Long Stays
+Better location-based buckets for Hoi An
+	•	Ancient Town
+	•	Riverside
+	•	Cam Pho
+	•	Cam Chau
+	•	Cam Thanh
+	•	An Bang
+	•	Tra Que
+	•	Countryside
+	•	Beach
+	•	Quiet Outskirts
+Useful tags
+Vibe
+	•	Quiet
+	•	Romantic
+	•	Local
+	•	Peaceful
+	•	Lively
+	•	Luxury
+	•	Rustic
+	•	Minimal
+	•	Traditional
+	•	Modern
+Location
+	•	Walk to Old Town
+	•	Beach Nearby
+	•	Rice Field View
+	•	Riverside
+	•	Countryside
+	•	Central
+	•	Secluded
+Facilities
+	•	Pool
+	•	Garden
+	•	Balcony
+	•	Breakfast
+	•	Spa
+	•	Bicycle
+	•	Family Room
+	•	Kitchen
+	•	Workspace
+	•	Pet Friendly
+Traveler
+	•	Couple
+	•	Family
+	•	Solo
+	•	Digital Nomad
+	•	Long Stay
+
+5. Stories
+This could become one of the most important differentiators for Wanderlust.
+It's not simply a blog.
+It's the section answering:
+"Why is this place, food, tradition, or experience interesting?"
+Possible buckets
+Culture
+	•	Local Culture
+	•	Traditions
+	•	Customs
+	•	Festivals
+	•	Beliefs
+	•	Local Life
+History
+	•	Hoi An History
+	•	Ancient Trade
+	•	Architecture
+	•	Historical Figures
+	•	Old Families
+	•	Heritage
+Food
+	•	Food Stories
+	•	Dish Origins
+	•	Local Ingredients
+	•	Food Culture
+	•	Coffee Culture
+	•	Market Stories
+People
+	•	Local People
+	•	Artisan Stories
+	•	Chef Stories
+	•	Craftspeople
+	•	Family Businesses
+	•	Local Entrepreneurs
+Places
+	•	Story Behind the Place
+	•	Hidden Places
+	•	Neighborhood Stories
+	•	Heritage Buildings
+Travel
+	•	Local Guides
+	•	Slow Travel
+	•	Responsible Travel
+	•	Seasonal Guides
+	•	Traveler Stories
+Useful tags
+	•	Local
+	•	Authentic
+	•	Historical
+	•	Cultural
+	•	Traditional
+	•	Personal Story
+	•	Behind the Scenes
+	•	Hidden Gem
+	•	Food
+	•	People
+	•	Heritage
+	•	Sustainable
+	•	Seasonal

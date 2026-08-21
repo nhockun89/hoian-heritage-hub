@@ -6,6 +6,7 @@ import {
   tipContentSchema,
   highlightContentSchema,
   eraEnumSchema,
+  tagTypeSchema,
   placeMediaTypeSchema,
   placeContentTypeSchema,
   submissionTypeSchema,
@@ -62,6 +63,14 @@ describe("Content JSON schemas", () => {
   it("rejects invalid era values", () => {
     expect(eraEnumSchema.safeParse("colonial").success).toBe(true);
     expect(eraEnumSchema.safeParse("medieval").success).toBe(false);
+  });
+
+  it("validates tag type enum", () => {
+    expect(tagTypeSchema.safeParse("theme").success).toBe(true);
+    expect(tagTypeSchema.safeParse("era").success).toBe(true);
+    expect(tagTypeSchema.safeParse("feature").success).toBe(true);
+    expect(tagTypeSchema.safeParse("neighborhood").success).toBe(true);
+    expect(tagTypeSchema.safeParse("category").success).toBe(false);
   });
 
   it("validates place media type enum", () => {

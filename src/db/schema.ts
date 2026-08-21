@@ -41,7 +41,7 @@ export const tags = pgTable("tags", {
   slug: text("slug").notNull().unique(),
   type: text("type").notNull(),
 }, (table) => [
-  check("tags_type_check", sql`${table.type} IN ('theme', 'era', 'feature')`),
+  check("tags_type_check", sql`${table.type} IN ('theme', 'era', 'feature', 'neighborhood')`),
 ]);
 
 // === CONTENT TABLES (uuid PKs) ===
