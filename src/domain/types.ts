@@ -20,6 +20,7 @@
 import type { ColorTheme, EraValue } from "./vocabulary";
 import type { CategoryId } from "./taxonomy";
 import type { BucketId } from "./buckets";
+import type { TagId } from "./tags";
 
 /** A simple icon name. Material Symbols codepoints are passed as
  * strings to <span className="material-symbols-outlined">. The set
@@ -88,6 +89,7 @@ export interface ExperienceData {
   readonly title: string;
   /** Long form of a CategoryId.full (e.g. "Heritage Sites"). */
   readonly category: string;
+  readonly tagIds: readonly TagId[];
   readonly rating: number;
   readonly reviews: number;
   readonly duration: string;

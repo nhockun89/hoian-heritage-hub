@@ -63,11 +63,12 @@ describe("Domain type contracts", () => {
     expect(["1800s", "1900s", "colonial", "pre-war", "present"]).toContain(era);
   });
 
-  it("ExperienceData accepts a category by long-form string", () => {
+  it("ExperienceData accepts tagIds for filtering", () => {
     const e: ExperienceData = {
       id: 1,
       title: "Test",
       category: "Heritage Sites",
+      tagIds: ["heritage-sites", "guided-tours"],
       rating: 4.9,
       reviews: 100,
       duration: "3 hours",
@@ -76,7 +77,7 @@ describe("Domain type contracts", () => {
       tag: "Guided",
       howTo: "Walk to the bridge.",
     };
-    expect(e.id).toBe(1);
+    expect(e.tagIds).toContain("heritage-sites");
   });
 
   it("FeaturedData accepts both variants", () => {
