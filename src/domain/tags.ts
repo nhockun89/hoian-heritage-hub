@@ -78,6 +78,7 @@ export type TagId =
   | "viewpoints"
   // Eat & Drink
   | "signature-dishes"
+  | "food-experiences"
   | "cafes"
   | "restaurants"
   | "bars"
@@ -161,6 +162,7 @@ export const TAGS: readonly Tag[] = [
   tag("viewpoints", "Viewpoints", "theme", "scenery", "landscape"),
   // Eat & Drink
   tag("signature-dishes", "Signature Dishes", "feature", "food", "ramen_dining"),
+  tag("food-experiences", "Food Experiences", "feature", "food", "restaurant"),
   tag("cafes", "Cafés", "feature", "food", "local_cafe"),
   tag("restaurants", "Restaurants", "feature", "food", "restaurant"),
   tag("bars", "Bars", "feature", "food", "local_bar"),
