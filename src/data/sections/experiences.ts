@@ -1,4 +1,5 @@
 import type { BucketTeaserData, ExperiencesData } from "../../domain/types";
+import { findTagById } from "../../domain/tags";
 import { thisMonthData } from "./thisMonth";
 
 export const experiencesData: ExperiencesData = {
@@ -8,11 +9,9 @@ export const experiencesData: ExperiencesData = {
     "Handpicked activities and experiences that showcase the best of Hoi An. Find out how to do them yourself or with local guides.",
   filters: [
     { label: "All", value: "all" },
-    { label: "Workshops", value: "workshops" },
-    { label: "Food", value: "food-experiences" },
-    { label: "Nature", value: "nature" },
-    { label: "Heritage", value: "heritage-sites" },
-    { label: "Local Life", value: "local-life" },
+    ...(["workshops", "food-experiences", "nature", "heritage-sites", "local-life"] as const).map(
+      (id) => ({ label: findTagById(id)!.name, value: id }),
+    ),
   ],
   items: [
     {

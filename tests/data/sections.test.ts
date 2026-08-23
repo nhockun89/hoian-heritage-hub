@@ -21,7 +21,7 @@ import {
 const FULL_NAMES = CATEGORIES.map((c) => c.full);
 const SHORT_NAMES = CATEGORIES.map((c) => c.short);
 
-describe("Category cross-references", () => {
+describe("Section data cross-references", () => {
   it("heroData.searchCategories is ['All', ...all 5 bucket shorts]", () => {
     const [, ...rest] = heroData.searchCategories;
     expect(rest).toHaveLength(5);
@@ -93,6 +93,18 @@ describe("Category cross-references", () => {
     for (const f of experiencesData.filters) {
       if (f.value !== "all") {
         expect(findTagById(f.value), `unknown filter ${f.value}`).toBeDefined();
+      }
+    }
+  });
+
+  it("every non-all filter matches at least one experience", () => {
+    for (const f of experiencesData.filters) {
+      if (f.value !== "all") {
+        const tagId = f.value;
+        const matches = experiencesData.items.some((item) =>
+          item.tagIds.includes(tagId),
+        );
+        expect(matches, `filter ${tagId} has no matching experiences`).toBe(true);
       }
     }
   });
