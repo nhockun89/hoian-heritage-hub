@@ -76,6 +76,30 @@ export interface DiscoverBucketData {
   readonly cards: readonly DiscoverBucketCardData[];
 }
 
+// === Heritage blurb ===
+
+export interface HeritageData {
+  readonly subtitle: string;
+  readonly title: string;
+  readonly description: string;
+}
+
+// === How to Explore ===
+
+export interface HowToExploreStepData {
+  readonly number: string;
+  readonly icon: IconName;
+  readonly title: string;
+  readonly description: string;
+}
+
+export interface HowToExploreData {
+  readonly title: string;
+  readonly subtitle: string;
+  readonly description: string;
+  readonly steps: readonly HowToExploreStepData[];
+}
+
 // === This-month editorial ===
 
 export interface ThisMonthItemData {

@@ -12,6 +12,8 @@
 
 export {
   heroData,
+  heritageData,
+  howToExploreData,
   thisMonthData,
   discoverData,
   experiencesData,

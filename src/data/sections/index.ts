@@ -17,6 +17,8 @@
  */
 
 export { heroData } from "./hero";
+export { heritageData } from "./heritage";
+export { howToExploreData } from "./howToExplore";
 export { thisMonthData } from "./thisMonth";
 export { discoverData } from "./discover";
 export { discoverBucketData } from "./discoverBucket";
