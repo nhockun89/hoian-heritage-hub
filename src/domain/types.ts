@@ -61,6 +61,21 @@ export interface DiscoverData {
   readonly categories: readonly DiscoverCategoryData[];
 }
 
+export interface DiscoverBucketCardData {
+  readonly bucketId: BucketId;
+  readonly title: string;
+  readonly description: string;
+  readonly imageUrl: string;
+  readonly count: number;
+  readonly cta: string;
+  readonly tagColor: string;
+}
+
+export interface DiscoverBucketData {
+  readonly title: string;
+  readonly cards: readonly DiscoverBucketCardData[];
+}
+
 // === This-month editorial ===
 
 export interface ThisMonthItemData {

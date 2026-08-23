@@ -19,6 +19,7 @@
 export { heroData } from "./hero";
 export { thisMonthData } from "./thisMonth";
 export { discoverData } from "./discover";
+export { discoverBucketData } from "./discoverBucket";
 export { experiencesData, experiencesTeaserData } from "./experiences";
 export { itineraryData } from "./itinerary";
 export { localSecretsData } from "./localSecrets";
