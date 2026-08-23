@@ -74,4 +74,26 @@ describe("Category cross-references", () => {
   it("category short names are unique", () => {
     expect(new Set(SHORT_NAMES).size).toBe(7);
   });
+
+  it("every experience has at least one tagId", () => {
+    for (const item of experiencesData.items) {
+      expect(item.tagIds.length, `${item.title} has no tagIds`).toBeGreaterThan(0);
+    }
+  });
+
+  it("every experience tagId resolves to a known tag", () => {
+    for (const item of experiencesData.items) {
+      for (const id of item.tagIds) {
+        expect(findTagById(id), `${item.title} → ${id}`).toBeDefined();
+      }
+    }
+  });
+
+  it("every experiences filter value is 'all' or a known tag", () => {
+    for (const f of experiencesData.filters) {
+      if (f.value !== "all") {
+        expect(findTagById(f.value), `unknown filter ${f.value}`).toBeDefined();
+      }
+    }
+  });
 });

@@ -99,10 +99,16 @@ export interface ExperienceData {
   readonly howTo: string;
 }
 
+export interface ExperienceFilterData {
+  readonly label: string;
+  readonly value: "all" | TagId;
+}
+
 export interface ExperiencesData {
   readonly title: string;
   readonly subtitle: string;
   readonly description: string;
+  readonly filters: readonly ExperienceFilterData[];
   readonly items: readonly ExperienceData[];
 }
 

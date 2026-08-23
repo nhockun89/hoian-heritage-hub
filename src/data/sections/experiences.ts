@@ -2,10 +2,18 @@ import type { BucketTeaserData, ExperiencesData } from "../../domain/types";
 import { thisMonthData } from "./thisMonth";
 
 export const experiencesData: ExperiencesData = {
-  title: "Curated Experiences",
-  subtitle: "What to Do",
+  title: "What Can You Actually Do",
+  subtitle: "Curated Experiences",
   description:
     "Handpicked activities and experiences that showcase the best of Hoi An. Find out how to do them yourself or with local guides.",
+  filters: [
+    { label: "All", value: "all" },
+    { label: "Workshops", value: "workshops" },
+    { label: "Food", value: "food-experiences" },
+    { label: "Nature", value: "nature" },
+    { label: "Heritage", value: "heritage-sites" },
+    { label: "Local Life", value: "local-life" },
+  ],
   items: [
     {
       id: 1,
@@ -56,7 +64,7 @@ export const experiencesData: ExperiencesData = {
       id: 4,
       title: "Basket Boat Adventure",
       category: "Activities & Experiences",
-      tagIds: ["guided-tours", "nature"],
+      tagIds: ["nature", "guided-tours"],
       rating: 4.7,
       reviews: 84,
       duration: "2.5 hours",
@@ -101,7 +109,7 @@ export const experiencesData: ExperiencesData = {
       id: 7,
       title: "Street Food Night Tour",
       category: "Food & Drink",
-      tagIds: ["food-experiences", "night-market"],
+      tagIds: ["food-experiences", "night-market", "local-life"],
       rating: 4.8,
       reviews: 189,
       duration: "3 hours",
