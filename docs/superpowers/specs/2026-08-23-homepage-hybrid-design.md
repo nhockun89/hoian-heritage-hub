@@ -115,15 +115,15 @@ export interface ExperienceData {
 }
 ```
 
-Filter tabs (with short display labels mapped to tag ids):
+Filter tabs (labels derived from `findTagById(id).name` to preserve the single-source-of-truth principle; only `"All"` is hardcoded):
 
-| Tab label | Tag id(s) |
+| Tab label | Tag id |
 |---|---|
 | All | — |
 | Workshops | `workshops` |
-| Food | `food-experiences` |
-| Nature | `nature` |
-| Heritage | `heritage-sites` |
+| Food Experiences | `food-experiences` |
+| Nature & Outdoors | `nature` |
+| Heritage Sites | `heritage-sites` |
 | Local Life | `local-life` |
 
 Filter semantics: a card is shown if its `tagIds` include the selected tab's tag id. Multi-tag cards may appear under multiple tabs.
