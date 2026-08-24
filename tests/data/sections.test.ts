@@ -3,6 +3,7 @@ import { CATEGORIES } from "@/domain/taxonomy";
 import { BUCKETS } from "@/domain/buckets";
 import { findTagById } from "@/domain/tags";
 import {
+  discoverBucketData,
   discoverData,
   experiencesData,
   footerData,
@@ -107,5 +108,13 @@ describe("Section data cross-references", () => {
         expect(matches, `filter ${tagId} has no matching experiences`).toBe(true);
       }
     }
+  });
+
+  it("discoverBucketData cards match BUCKETS except stories", () => {
+    const expected = BUCKETS.filter((b) => b.id !== "stories")
+      .map((b) => b.id)
+      .sort();
+    const actual = discoverBucketData.cards.map((c) => c.bucketId).sort();
+    expect(actual).toEqual(expected);
   });
 });
