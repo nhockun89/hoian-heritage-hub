@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { photoGalleryData } from '../data/mockData';
+import { Reveal } from './Reveal';
 
 export default function PhotoGallerySection() {
   const [activeCategory, setActiveCategory] = useState('All');
@@ -12,7 +13,7 @@ export default function PhotoGallerySection() {
   return (
     <section className="py-section-gap px-margin-mobile md:px-margin-desktop bg-white">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center max-w-3xl mx-auto mb-12 reveal-on-scroll">
+        <Reveal className="text-center max-w-3xl mx-auto mb-12">
           <span className="text-tertiary font-label uppercase tracking-widest mb-4 block">
             {photoGalleryData.subtitle}
           </span>
@@ -22,10 +23,10 @@ export default function PhotoGallerySection() {
           <p className="text-on-surface-variant text-lg leading-relaxed">
             {photoGalleryData.description}
           </p>
-        </div>
+        </Reveal>
 
         {/* Category Filter */}
-        <div className="flex flex-wrap justify-center gap-2 mb-10 reveal-on-scroll">
+        <Reveal className="flex flex-wrap justify-center gap-2 mb-10">
           {photoGalleryData.categories.map((cat) => (
             <button
               key={cat}
@@ -39,15 +40,15 @@ export default function PhotoGallerySection() {
               {cat}
             </button>
           ))}
-        </div>
+        </Reveal>
 
         {/* Masonry Grid */}
         <div className="columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
           {filteredPhotos.map((photo, index) => (
-            <div
+            <Reveal
               key={photo.src}
-              className="group relative break-inside-avoid rounded-2xl overflow-hidden reveal-on-scroll"
-              style={{ transitionDelay: `${(index % 4) * 100}ms` }}
+              delay={(index % 4) * 100}
+              className="group relative break-inside-avoid rounded-2xl overflow-hidden"
             >
               <img
                 className="w-full object-cover transition-transform duration-700 group-hover:scale-110"
@@ -60,7 +61,7 @@ export default function PhotoGallerySection() {
                 <span className="text-white text-sm font-medium">{photo.caption}</span>
                 <span className="block text-white/70 text-xs mt-1">{photo.category}</span>
               </div>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>
