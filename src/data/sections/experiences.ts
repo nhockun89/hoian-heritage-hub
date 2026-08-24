@@ -10,7 +10,10 @@ export const experiencesData: ExperiencesData = {
   filters: [
     { label: "All", value: "all" },
     ...(["workshops", "food-experiences", "nature", "heritage-sites", "local-life"] as const).map(
-      (id) => ({ label: findTagById(id)!.name, value: id }),
+      (id) => {
+        const t = findTagById(id)!;
+        return { label: t.shortName ?? t.name, value: id };
+      },
     ),
   ],
   items: [

@@ -110,6 +110,20 @@ describe("Section data cross-references", () => {
     }
   });
 
+  it("experience filter labels use shortName where set (compact chips)", () => {
+    const expected: Record<string, string> = {
+      all: "All",
+      workshops: "Workshops",
+      "food-experiences": "Food",
+      nature: "Nature",
+      "heritage-sites": "Heritage",
+      "local-life": "Local Life",
+    };
+    for (const f of experiencesData.filters) {
+      expect(f.label, `label for ${f.value}`).toBe(expected[f.value]);
+    }
+  });
+
   it("discoverBucketData cards match BUCKETS except stories", () => {
     const expected = BUCKETS.filter((b) => b.id !== "stories")
       .map((b) => b.id)

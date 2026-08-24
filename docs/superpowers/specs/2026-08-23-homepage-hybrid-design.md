@@ -115,16 +115,18 @@ export interface ExperienceData {
 }
 ```
 
-Filter tabs (labels derived from `findTagById(id).name` to preserve the single-source-of-truth principle; only `"All"` is hardcoded):
+Filter tabs (labels from `tag.shortName ?? tag.name` to keep chips compact while preserving the single-source-of-truth principle; only `"All"` is hardcoded):
 
 | Tab label | Tag id |
 |---|---|
 | All | — |
 | Workshops | `workshops` |
-| Food Experiences | `food-experiences` |
-| Nature & Outdoors | `nature` |
-| Heritage Sites | `heritage-sites` |
+| Food | `food-experiences` |
+| Nature | `nature` |
+| Heritage | `heritage-sites` |
 | Local Life | `local-life` |
+
+`shortName` is an optional field on `Tag` (`src/domain/tags.ts`); it is set only on tags whose `name` is too long for a compact chip (Food, Nature, Heritage). Nav dropdowns and the footer sitemap continue to use the full `name`.
 
 Filter semantics: a card is shown if its `tagIds` include the selected tab's tag id. Multi-tag cards may appear under multiple tabs.
 

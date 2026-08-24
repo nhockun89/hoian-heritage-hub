@@ -120,6 +120,9 @@ export interface Tag {
   readonly id: TagId;
   /** Human label shown in nav dropdowns, chips, footer, filters. */
   readonly name: string;
+  /** Optional shorter label for compact surfaces (filter chips, pills).
+   *  Falls back to `name` when absent. */
+  readonly shortName?: string;
   /** URL-safe id used in `?tag=` params; same value as `id` today. */
   readonly slug: string;
   readonly type: TagType;
@@ -135,9 +138,11 @@ const tag = (
   type: TagType,
   group: TagGroup,
   icon: IconName,
+  shortName?: string,
 ): Tag => ({
   id,
   name,
+  shortName,
   slug: id,
   type,
   group,
@@ -155,14 +160,14 @@ const tag = (
  */
 export const TAGS: readonly Tag[] = [
   // Explore
-  tag("heritage-sites", "Heritage Sites", "theme", "landmark", "temple_buddhist"),
+  tag("heritage-sites", "Heritage Sites", "theme", "landmark", "temple_buddhist", "Heritage"),
   tag("neighborhoods", "Neighborhoods", "theme", "landmark", "location_city"),
-  tag("nature", "Nature & Outdoors", "theme", "landmark", "forest"),
+  tag("nature", "Nature & Outdoors", "theme", "landmark", "forest", "Nature"),
   tag("hidden-gems", "Hidden Gems", "theme", "discovery", "diamond"),
   tag("viewpoints", "Viewpoints", "theme", "scenery", "landscape"),
   // Eat & Drink
   tag("signature-dishes", "Signature Dishes", "feature", "food", "ramen_dining"),
-  tag("food-experiences", "Food Experiences", "feature", "food", "restaurant"),
+  tag("food-experiences", "Food Experiences", "feature", "food", "restaurant", "Food"),
   tag("cafes", "Cafés", "feature", "food", "local_cafe"),
   tag("restaurants", "Restaurants", "feature", "food", "restaurant"),
   tag("bars", "Bars", "feature", "food", "local_bar"),
