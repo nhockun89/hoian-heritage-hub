@@ -21,9 +21,10 @@ Rebuild the v3 homepage so that it keeps the bucket-driven navigation, hero, and
  9. LocalSecretsSection       — "What the Guidebooks Miss"
 10. FeaturedSection bridge    — "Whispers of the Ancient Bridge"
 11. FeaturedSection green     — "Where Green Meets Gold"
-12. PhotoGallerySection       — visual breather
-13. NewsletterSection         — email capture
-14. Footer                    — bucket sitemap + popular tags
+12. FoodSection               — "Savor the Story"
+13. PhotoGallerySection       — visual breather
+14. NewsletterSection         — email capture
+15. Footer                    — bucket sitemap + popular tags
 ```
 
 ## Components: restore, keep, drop
@@ -42,6 +43,7 @@ Restore these components (they were deleted in v3) and adapt where noted:
 | `ExperiencesDirectory` | `src/components/ExperiencesDirectory.tsx` | Filter by `tagIds`, not `category`; new title/subtitle; new tab labels. |
 | `LocalSecretsSection` | `src/components/LocalSecretsSection.tsx` | None. |
 | `FeaturedSection` | `src/components/FeaturedSection.tsx` | Render both `variant="bridge"` and `variant="green"`. |
+| `FoodSection` | `src/components/FoodSection.tsx` | None. Restored on review — "Savor the Story" adds editorial richness distinct from the Eat & Drink bucket card. |
 
 ### Keep from v3
 
@@ -59,7 +61,6 @@ Restore these components (they were deleted in v3) and adapt where noted:
 |---|---|
 | `BucketTeaserSection` | Replaced by `DiscoverSection` on the homepage. |
 | `CategoryShortcuts` | Duplicate with `Discover Your Path` buckets. |
-| `FoodSection` | Duplicate with the Eat & Drink bucket. |
 
 The 5 `*TeaserData` files (`explore.ts`, `eatDrink.ts`, `experiences.ts`, `stays.ts`, `stories.ts`) are no longer rendered on the homepage. Keep them in `src/data/sections/` for the upcoming bucket landing pages; do not delete.
 
@@ -198,7 +199,7 @@ The asymmetry is intentional: nav/hero/footer expose all 5 buckets, while `Disco
 
 - Section ordering: intro sections first, then bucket discovery, then deep-dive sections, then gallery/newsletter/footer.
 - Bucket teasers: removed from homepage; replaced by single `DiscoverSection`.
-- Duplicates: `CategoryShortcuts` and `FoodSection` dropped.
+- Duplicates: `CategoryShortcuts` dropped. `FoodSection` initially dropped but restored on review.
 - Stories treatment: not a Discover card; represented by `LocalSecretsSection`, `FeaturedSection` variants, and `ItinerarySection`.
 - Tag filter tabs: cross-bucket activity tags (Option B).
 - Discover layout: 4 equal cards.

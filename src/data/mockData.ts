@@ -21,6 +21,7 @@ export {
   localSecretsData,
   photoGalleryData,
   featuredData,
+  foodData,
   newsletterData,
   footerData,
 } from "./sections";

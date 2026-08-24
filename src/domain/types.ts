@@ -209,6 +209,26 @@ export interface FeaturedData {
   readonly variant: FeaturedVariant;
 }
 
+// === Food ===
+
+export interface FoodItemData {
+  readonly name: string;
+  readonly description: string;
+  readonly imageUrl: string;
+  readonly price: "$" | "$$" | "$$$";
+  readonly cuisine: string;
+  readonly location: string;
+  readonly neighborhood: string;
+  readonly cta: string;
+}
+
+export interface FoodData {
+  readonly subtitle: string;
+  readonly title: string;
+  readonly description: string;
+  readonly items: readonly FoodItemData[];
+}
+
 // === Photo gallery ===
 
 export interface PhotoData {

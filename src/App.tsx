@@ -8,6 +8,7 @@ import ItinerarySection from './components/ItinerarySection';
 import ExperiencesDirectory from './components/ExperiencesDirectory';
 import LocalSecretsSection from './components/LocalSecretsSection';
 import FeaturedSection from './components/FeaturedSection';
+import FoodSection from './components/FoodSection';
 import PhotoGallerySection from './components/PhotoGallerySection';
 import NewsletterSection from './components/NewsletterSection';
 import Footer from './components/Footer';
@@ -27,6 +28,7 @@ function App() {
         <LocalSecretsSection />
         <FeaturedSection variant="bridge" />
         <FeaturedSection variant="green" />
+        <FoodSection />
         <PhotoGallerySection />
         <NewsletterSection />
       </main>

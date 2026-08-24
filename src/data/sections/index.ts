@@ -30,6 +30,7 @@ export { itineraryData } from "./itinerary";
 export { localSecretsData } from "./localSecrets";
 export { photoGalleryData } from "./photoGallery";
 export { featuredData } from "./featured";
+export { foodData } from "./food";
 export { newsletterData } from "./newsletter";
 export { footerData } from "./footer";
 export { exploreTeaserData } from "./explore";
