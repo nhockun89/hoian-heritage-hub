@@ -6,7 +6,7 @@ export default function HeroSection() {
   const [activeCategory, setActiveCategory] = useState('All');
 
   return (
-    <section className="relative h-screen w-full flex items-center justify-center pb-32 overflow-hidden mt-16">
+    <section className="relative min-h-[45vh] w-full flex items-center justify-center pb-16 overflow-hidden mt-16">
       <div className="absolute inset-0 z-0">
         <img
           className="w-full h-full object-cover scale-110 animate-breath"
