@@ -6,7 +6,7 @@ export default function HeroSection() {
   const [activeCategory, setActiveCategory] = useState('All');
 
   return (
-    <section className="relative min-h-[45vh] w-full flex items-center justify-center pb-16 overflow-hidden mt-16">
+    <section className="relative min-h-[65vh] w-full flex items-center justify-center pb-16 overflow-hidden mt-16">
       <div className="absolute inset-0 z-0">
         <img
           className="w-full h-full object-cover scale-110 animate-breath"
@@ -20,7 +20,7 @@ export default function HeroSection() {
         <span className="text-white/80 font-label uppercase tracking-[0.2em] mb-6 block text-sm reveal-on-scroll hero-stagger-1 is-visible">
           {heroData.subtitle}
         </span>
-        <h1 className="font-headline text-display-lg-mobile lg:text-[64px] text-white mb-8 leading-tight md:text-4xl reveal-on-scroll hero-stagger-2 is-visible">
+        <h1 className="font-headline text-3xl md:text-4xl lg:text-5xl text-white mb-6 leading-tight reveal-on-scroll hero-stagger-2 is-visible">
           {heroData.title}
         </h1>
 
@@ -61,10 +61,10 @@ export default function HeroSection() {
         </div>
 
         <div className="flex flex-wrap justify-center gap-4 reveal-on-scroll hero-stagger-3 is-visible">
-          <button onClick={(e) => e.preventDefault()} className="bg-[#f4d03f] text-[#221b00] px-8 py-4 rounded-lg font-bold text-lg hover:bg-[#e7c433] transition-all duration-300 btn-hover shadow-lg">
+          <button onClick={(e) => e.preventDefault()} className="bg-[#f4d03f] text-[#221b00] px-6 py-3 rounded-lg font-bold text-base hover:bg-[#e7c433] transition-all duration-300 btn-hover shadow-lg">
             {heroData.ctaPrimary}
           </button>
-          <button onClick={(e) => e.preventDefault()} className="bg-[#76d7c4] text-[#00201b] px-8 py-4 rounded-lg font-bold text-lg hover:bg-[#93f4e0] transition-all duration-300 btn-hover shadow-lg">
+          <button onClick={(e) => e.preventDefault()} className="bg-[#76d7c4] text-[#00201b] px-6 py-3 rounded-lg font-bold text-base hover:bg-[#93f4e0] transition-all duration-300 btn-hover shadow-lg">
             {heroData.ctaSecondary}
           </button>
         </div>
