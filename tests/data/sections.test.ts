@@ -60,14 +60,12 @@ describe("Section data cross-references", () => {
   });
 
   it("footer has 5 bucket sitemap columns derived from BUCKETS", () => {
-    const withLinks = (
-      c: (typeof footerData.columns)[number],
-    ): c is (typeof footerData.columns)[number] & { links: readonly string[] } =>
-      Array.isArray((c as { links?: unknown }).links);
     for (const b of BUCKETS) {
-      const col = footerData.columns.find((c) => c.title === b.short && withLinks(c));
-      expect(col, `missing footer column for ${b.id}`).toBeDefined();
-      expect(col?.links).toEqual(b.subItemTagIds.map((id) => findTagById(id)?.name));
+      const bucket = footerData.buckets.find((bucket) => bucket.title === b.short);
+      expect(bucket, `missing footer bucket column for ${b.id}`).toBeDefined();
+      expect(bucket?.links).toEqual(
+        b.subItemTagIds.map((id) => findTagById(id)?.name),
+      );
     }
   });
 

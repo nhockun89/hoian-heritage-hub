@@ -258,17 +258,29 @@ export interface NewsletterData {
 
 // === Footer ===
 
-export interface FooterLinkData {
+export interface FooterBucketData {
   readonly title: string;
-  readonly links?: readonly string[];
-  readonly items?: readonly { readonly icon: IconName; readonly text: string }[];
+  readonly links: readonly string[];
+}
+
+export interface FooterContactItemData {
+  readonly icon: IconName;
+  readonly text: string;
+}
+
+export interface FooterSocialData {
+  readonly name: string;
+  readonly href: string;
 }
 
 export interface FooterData {
   readonly brand: string;
+  readonly tagline: string;
   readonly copyright: string;
-  readonly columns: readonly FooterLinkData[];
-  readonly socialIcons: readonly IconName[];
+  readonly buckets: readonly FooterBucketData[];
+  readonly plan: readonly string[];
+  readonly contact: readonly FooterContactItemData[];
+  readonly socials: readonly FooterSocialData[];
   readonly popularTags: readonly string[];
 }
 
