@@ -22,7 +22,7 @@ export default function ExperiencesDirectory() {
         );
 
   return (
-    <section className="py-section-gap px-margin-mobile md:px-margin-desktop bg-[#f0f7f5]">
+    <section className="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-cool">
       <div className="max-w-7xl mx-auto">
         <Reveal className="text-center max-w-3xl mx-auto mb-12">
           <span className="text-secondary font-label uppercase tracking-widest mb-4 block">

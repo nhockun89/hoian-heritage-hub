@@ -7,7 +7,7 @@ export default function ItinerarySection() {
   const day = itineraryData.days[activeDay];
 
   return (
-    <section className="py-section-gap px-margin-mobile md:px-margin-desktop bg-[#faf9f5]">
+    <section className="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-container-low">
       <div className="max-w-7xl mx-auto">
         <Reveal className="text-center max-w-3xl mx-auto mb-12">
           <span className="text-primary font-label uppercase tracking-widest mb-4 block">

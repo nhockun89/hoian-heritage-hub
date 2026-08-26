@@ -3,7 +3,7 @@ import { Reveal } from './Reveal';
 
 export default function ThisMonthSection() {
   return (
-    <section className="py-section-gap px-margin-mobile md:px-margin-desktop bg-white">
+    <section className="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-warm">
       <div className="max-w-7xl mx-auto">
         <Reveal className="text-center max-w-3xl mx-auto mb-16">
           <span className="text-tertiary font-label uppercase tracking-widest mb-4 block">

@@ -55,7 +55,7 @@ export default function FeaturedSection({ variant }: FeaturedProps) {
   }
 
   return (
-    <section className="bg-white py-section-gap overflow-hidden">
+    <section className="bg-surface-warm py-section-gap overflow-hidden">
       <div className="px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
           <Reveal className="relative order-2 lg:order-1">

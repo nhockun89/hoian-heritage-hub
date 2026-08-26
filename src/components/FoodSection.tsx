@@ -3,7 +3,7 @@ import { Reveal } from './Reveal';
 
 export default function FoodSection() {
   return (
-    <section className="bg-[#faf9f5] py-section-gap px-margin-mobile md:px-margin-desktop">
+    <section className="bg-surface-container-low py-section-gap px-margin-mobile md:px-margin-desktop">
       <div className="max-w-7xl mx-auto">
         <Reveal className="text-center max-w-3xl mx-auto mb-20">
           <span className="text-tertiary font-label uppercase tracking-widest mb-4 block">
@@ -63,7 +63,7 @@ export default function FoodSection() {
               <p className="text-xs text-secondary mb-3">
                 {item.location}
               </p>
-              <span className="inline-flex items-center gap-1 text-tertiary text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <span className="inline-flex items-center gap-1 text-tertiary text-sm font-medium opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300">
                 {item.cta}
                 <span className="material-symbols-outlined text-sm">arrow_forward</span>
               </span>

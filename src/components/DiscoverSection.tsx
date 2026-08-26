@@ -10,10 +10,10 @@ import { Reveal } from "./Reveal";
  */
 export default function DiscoverSection() {
   return (
-    <section className="py-section-gap px-margin-mobile md:px-margin-desktop bg-[#faf9f5]">
+    <section className="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-container-low">
       <div className="max-w-7xl mx-auto">
         <Reveal className="text-center mb-16">
-          <h2 className="font-headline text-display-lg-mobile md:text-headline text-on-surface mb-4">
+          <h2 className="font-headline text-display-lg-mobile md:text-5xl text-on-surface mb-4">
             {discoverBucketData.title}
           </h2>
           <div className="w-24 h-0.5 bg-outline mx-auto transition-all duration-700"></div>
@@ -52,10 +52,10 @@ export default function DiscoverSection() {
                 <h3 className="font-headline text-2xl text-white mb-2">
                   {card.title}
                 </h3>
-                <p className="text-white/80 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-500 mb-3">
+                <p className="text-white/80 text-sm opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-500 mb-3">
                   {card.description}
                 </p>
-                <span className="inline-flex items-center gap-1 text-[#f4d03f] text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                <span className="inline-flex items-center gap-1 text-[#f4d03f] text-sm font-medium opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-500">
                   {card.cta}
                   <span className="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>
                 </span>

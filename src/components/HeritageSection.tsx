@@ -14,7 +14,7 @@ export default function HeritageSection() {
           <span className="text-tertiary font-label uppercase tracking-widest">
             {heritageData.subtitle}
           </span>
-          <h2 className="font-headline text-headline md:text-[40px] text-on-surface leading-tight">
+          <h2 className="font-headline text-display-lg-mobile md:text-5xl text-on-surface leading-tight">
             {heritageData.title}
           </h2>
           <p className="text-on-surface-variant font-body leading-relaxed max-w-xl">
