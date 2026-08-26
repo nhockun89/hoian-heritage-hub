@@ -17,12 +17,12 @@ export default function FoodSection() {
           </p>
         </Reveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
           {foodData.items.map((item, index) => (
             <Reveal
               key={item.name}
               className={`group cursor-pointer ${
-                index % 2 === 1 ? 'pt-12' : ''
+                index % 2 === 1 ? 'pt-8' : ''
               }`}
               delay={index * 100}
             >

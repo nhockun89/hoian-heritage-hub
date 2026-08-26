@@ -20,6 +20,7 @@ describe("Domain type contracts", () => {
       subtitle: "Subtitle",
       title: "Title",
       ctaPrimary: "Primary",
+      ctaSecondary: "Secondary",
       imageUrl: "https://example.com/hero.jpg",
       searchCategories: ["All", "Heritage"],
     };
