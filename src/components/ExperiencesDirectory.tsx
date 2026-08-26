@@ -29,7 +29,7 @@ export default function ExperiencesDirectory() {
           <span className="text-secondary font-label uppercase tracking-widest mb-4 block">
             {experiencesData.subtitle}
           </span>
-          <h2 className="font-headline text-display-lg-mobile md:text-5xl text-on-surface mb-6">
+          <h2 className="font-headline text-display-lg-mobile md:text-display-lg text-on-surface mb-6">
             {experiencesData.title}
           </h2>
           <p className="text-on-surface-variant text-lg leading-relaxed">
@@ -54,11 +54,11 @@ export default function ExperiencesDirectory() {
           ))}
         </Reveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
           {filteredItems.map((item, index) => (
             <Reveal
               key={item.id}
-              delay={(index % 4) * 100}
+              delay={(index % 3) * 100}
               className="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-1"
             >
               <div className="relative aspect-[4/3] overflow-hidden">
@@ -74,7 +74,7 @@ export default function ExperiencesDirectory() {
                   </span>
                 </div>
                 <div className="absolute top-3 right-3">
-                  <span className="inline-block px-2.5 py-1 rounded-full bg-black/50 text-white text-xs font-medium backdrop-blur-sm">
+                  <span className="inline-block px-2.5 py-1 rounded-full bg-on-background/50 text-white text-xs font-medium backdrop-blur-sm">
                     {item.duration}
                   </span>
                 </div>
@@ -98,10 +98,10 @@ export default function ExperiencesDirectory() {
 
                 <button
                   className="w-full bg-secondary/10 text-secondary px-4 py-2.5 rounded-lg text-sm font-bold hover:bg-secondary hover:text-white transition-all btn-hover"
-                  aria-label={`Learn more about ${item.title}`}
+                  aria-label={`View activity: ${item.title}`}
                   onClick={(e) => e.preventDefault()}
                 >
-                  Learn More
+                  View activity
                 </button>
               </div>
             </Reveal>

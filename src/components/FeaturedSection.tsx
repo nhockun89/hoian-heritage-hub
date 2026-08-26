@@ -18,7 +18,7 @@ export default function FeaturedSection({ variant }: FeaturedProps) {
               <span className="text-secondary font-label uppercase tracking-widest mb-6 block">
                 {data.subtitle}
               </span>
-              <h2 className="font-headline text-display-lg-mobile md:text-5xl text-on-surface mb-8 leading-tight">
+              <h2 className="font-headline text-display-lg-mobile md:text-display-lg text-on-surface mb-8 leading-tight">
                 {data.title}
               </h2>
               <p className="text-lg text-on-surface-variant mb-8 leading-relaxed font-body">
@@ -73,7 +73,7 @@ export default function FeaturedSection({ variant }: FeaturedProps) {
             <span className="text-primary font-label uppercase tracking-widest mb-6 block">
               {data.subtitle}
             </span>
-            <h2 className="font-headline text-display-lg-mobile md:text-5xl text-on-surface mb-8 leading-tight">
+            <h2 className="font-headline text-display-lg-mobile md:text-display-lg text-on-surface mb-8 leading-tight">
               {data.title}
             </h2>
             <p className="text-lg text-on-surface-variant mb-10 leading-relaxed font-body">

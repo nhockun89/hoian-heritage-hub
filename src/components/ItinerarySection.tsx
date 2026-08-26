@@ -13,7 +13,7 @@ export default function ItinerarySection() {
           <span className="text-primary font-label uppercase tracking-widest mb-4 block">
             {itineraryData.subtitle}
           </span>
-          <h2 className="font-headline text-display-lg-mobile md:text-5xl text-on-surface mb-6">
+          <h2 className="font-headline text-display-lg-mobile md:text-display-lg text-on-surface mb-6">
             {itineraryData.title}
           </h2>
           <p className="text-on-surface-variant text-lg leading-relaxed">

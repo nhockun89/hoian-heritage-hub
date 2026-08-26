@@ -19,7 +19,7 @@ export default function NewsletterSection() {
             <span className="text-primary-fixed font-label uppercase tracking-widest mb-6 block">
               {newsletterData.subtitle}
             </span>
-            <h2 className="font-headline text-display-lg-mobile md:text-5xl text-inverse-on-surface mb-8">
+            <h2 className="font-headline text-display-lg-mobile md:text-display-lg text-inverse-on-surface mb-8">
               {newsletterData.title}
             </h2>
             <p className="text-lg text-outline mb-10">

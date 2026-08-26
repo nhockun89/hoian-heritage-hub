@@ -34,9 +34,8 @@ export interface HeroData {
   readonly subtitle: string;
   readonly title: string;
   readonly ctaPrimary: string;
-  readonly ctaSecondary: string;
   readonly imageUrl: string;
-  /** First entry is the "all" sentinel for the dropdown. */
+  /** Bucket short names displayed as quick-jump chips below the CTA. */
   readonly searchCategories: readonly string[];
 }
 

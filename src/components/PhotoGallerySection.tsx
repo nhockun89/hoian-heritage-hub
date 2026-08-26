@@ -17,7 +17,7 @@ export default function PhotoGallerySection() {
           <span className="text-tertiary font-label uppercase tracking-widest mb-4 block">
             {photoGalleryData.subtitle}
           </span>
-          <h2 className="font-headline text-display-lg-mobile md:text-5xl text-on-surface mb-6">
+          <h2 className="font-headline text-display-lg-mobile md:text-display-lg text-on-surface mb-6">
             {photoGalleryData.title}
           </h2>
           <p className="text-on-surface-variant text-lg leading-relaxed">
@@ -56,7 +56,7 @@ export default function PhotoGallerySection() {
                 alt={photo.caption}
                 loading="lazy"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-on-background/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
               <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
                 <span className="text-white text-sm font-medium">{photo.caption}</span>
                 <span className="block text-white/70 text-xs mt-1">{photo.category}</span>

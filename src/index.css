@@ -51,22 +51,22 @@
   --color-background: #fff8ef;
 
   --font-label: Manrope, sans-serif;
-  --font-display-lg-mobile: Noto Serif, serif;
+  --font-display-lg-mobile: Fraunces, serif;
   --font-body: Manrope, sans-serif;
-  --font-headline: Noto Serif, serif;
-  --font-display-lg: Noto Serif, serif;
+  --font-headline: Fraunces, serif;
+  --font-display-lg: Fraunces, serif;
 
   --text-label: 12px;
-  --text-display-lg-mobile: 36px;
+  --text-display-lg-mobile: 30px;
   --text-body: 16px;
   --text-headline: 32px;
-  --text-display-lg: 48px;
+  --text-display-lg: 40px;
 
   --spacing-margin-mobile: 24px;
   --spacing-margin-desktop: 80px;
   --spacing-base-unit: 8px;
   --spacing-gutter: 24px;
-  --spacing-section-gap: 120px;
+  --spacing-section-gap: 96px;
 
   --radius-lg: 0.5rem;
   --radius-xl: 0.75rem;

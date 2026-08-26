@@ -9,7 +9,7 @@ export default function FoodSection() {
           <span className="text-tertiary font-label uppercase tracking-widest mb-4 block">
             {foodData.subtitle}
           </span>
-          <h2 className="font-headline text-display-lg-mobile md:text-5xl text-on-surface mb-6">
+          <h2 className="font-headline text-display-lg-mobile md:text-display-lg text-on-surface mb-6">
             {foodData.title}
           </h2>
           <p className="text-on-surface-variant text-lg leading-relaxed">
@@ -17,12 +17,12 @@ export default function FoodSection() {
           </p>
         </Reveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter">
           {foodData.items.map((item, index) => (
             <Reveal
               key={item.name}
               className={`group cursor-pointer ${
-                index % 2 === 1 ? 'pt-8' : ''
+                index % 2 === 1 ? 'pt-12' : ''
               }`}
               delay={index * 100}
             >
