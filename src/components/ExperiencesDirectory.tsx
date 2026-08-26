@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { experiencesData } from "../data/sections";
 import type { TagId } from "../domain/tags";
+import { CATEGORY_BY_ID } from "../domain/taxonomy";
 import { Reveal } from "./Reveal";
 
 /**
@@ -82,7 +83,7 @@ export default function ExperiencesDirectory() {
               <div className="p-5">
                 <div className="flex items-center gap-2 mb-2">
                   <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-surface-container-low text-secondary">
-                    {item.category}
+                    {CATEGORY_BY_ID[item.categoryId].full}
                   </span>
                   <span className="text-xs text-on-surface-variant">{item.price}</span>
                 </div>

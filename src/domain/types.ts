@@ -126,8 +126,8 @@ export interface ThisMonthData {
 export interface ExperienceData {
   readonly id: number;
   readonly title: string;
-  /** Long form of a CategoryId.full (e.g. "Heritage Sites"). */
-  readonly category: string;
+  /** Category axis — one of the 7 canonical ids (taxonomy.ts). Render the label via CATEGORY_BY_ID[id].full. */
+  readonly categoryId: CategoryId;
   readonly tagIds: readonly TagId[];
   readonly rating: number;
   readonly reviews: number;

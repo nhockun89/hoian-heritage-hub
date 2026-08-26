@@ -19,7 +19,6 @@ import {
  * experiences item-category cross-reference below.
  */
 
-const FULL_NAMES = CATEGORIES.map((c) => c.full);
 const SHORT_NAMES = CATEGORIES.map((c) => c.short);
 
 describe("Section data cross-references", () => {
@@ -50,12 +49,12 @@ describe("Section data cross-references", () => {
     }
   });
 
-  it("every experiencesData item category matches a known full name (or 'All')", () => {
-    const allowed = new Set(["All", ...FULL_NAMES]);
+  it("every experiencesData item categoryId is a known category id", () => {
+    const allowed = new Set(CATEGORIES.map((c) => c.id));
     for (const item of experiencesData.items) {
       expect(
-        allowed.has(item.category),
-        `unknown category "${item.category}" on experience "${item.title}"`,
+        allowed.has(item.categoryId),
+        `unknown categoryId "${item.categoryId}" on experience "${item.title}"`,
       ).toBe(true);
     }
   });

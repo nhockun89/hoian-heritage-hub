@@ -67,7 +67,7 @@ describe("Domain type contracts", () => {
     const e: ExperienceData = {
       id: 1,
       title: "Test",
-      category: "Heritage Sites",
+      categoryId: "heritage",
       tagIds: ["heritage-sites", "guided-tours"],
       rating: 4.9,
       reviews: 100,

@@ -1,5 +1,6 @@
 import type { BucketTeaserData, ExperiencesData } from "../../domain/types";
 import { findTagById } from "../../domain/tags";
+import { CATEGORY_BY_ID } from "../../domain/taxonomy";
 import { thisMonthData } from "./thisMonth";
 
 export const experiencesData: ExperiencesData = {
@@ -20,7 +21,7 @@ export const experiencesData: ExperiencesData = {
     {
       id: 1,
       title: "Ancient Town Walking Tour",
-      category: "Heritage Sites",
+      categoryId: "heritage",
       tagIds: ["heritage-sites", "guided-tours"],
       rating: 4.9,
       reviews: 128,
@@ -35,7 +36,7 @@ export const experiencesData: ExperiencesData = {
     {
       id: 2,
       title: "Sunset River Cruise",
-      category: "Nature & Outdoors",
+      categoryId: "nature",
       tagIds: ["nature"],
       rating: 4.8,
       reviews: 96,
@@ -50,7 +51,7 @@ export const experiencesData: ExperiencesData = {
     {
       id: 3,
       title: "Cooking Class with Local Chef",
-      category: "Food & Drink",
+      categoryId: "food",
       tagIds: ["food-experiences", "workshops"],
       rating: 5.0,
       reviews: 215,
@@ -65,7 +66,7 @@ export const experiencesData: ExperiencesData = {
     {
       id: 4,
       title: "Basket Boat Adventure",
-      category: "Activities & Experiences",
+      categoryId: "activities",
       tagIds: ["nature", "guided-tours"],
       rating: 4.7,
       reviews: 84,
@@ -80,7 +81,7 @@ export const experiencesData: ExperiencesData = {
     {
       id: 5,
       title: "Lantern Making Workshop",
-      category: "Arts & Crafts",
+      categoryId: "arts",
       tagIds: ["workshops"],
       rating: 4.9,
       reviews: 156,
@@ -95,7 +96,7 @@ export const experiencesData: ExperiencesData = {
     {
       id: 6,
       title: "Coconut Forest Cycling",
-      category: "Nature & Outdoors",
+      categoryId: "nature",
       tagIds: ["nature"],
       rating: 4.6,
       reviews: 72,
@@ -110,7 +111,7 @@ export const experiencesData: ExperiencesData = {
     {
       id: 7,
       title: "Street Food Night Tour",
-      category: "Food & Drink",
+      categoryId: "food",
       tagIds: ["food-experiences", "night-market", "local-life"],
       rating: 4.8,
       reviews: 189,
@@ -125,7 +126,7 @@ export const experiencesData: ExperiencesData = {
     {
       id: 8,
       title: "Traditional Silk Weaving",
-      category: "Arts & Crafts",
+      categoryId: "arts",
       tagIds: ["workshops"],
       rating: 4.7,
       reviews: 63,
@@ -140,7 +141,7 @@ export const experiencesData: ExperiencesData = {
     {
       id: 9,
       title: "Morning Market Exploration",
-      category: "Local Life & Markets",
+      categoryId: "local-life",
       tagIds: ["local-life"],
       rating: 4.8,
       reviews: 112,
@@ -155,7 +156,7 @@ export const experiencesData: ExperiencesData = {
     {
       id: 10,
       title: "Heritage Homestay Experience",
-      category: "Stays & Accommodation",
+      categoryId: "stays",
       tagIds: ["homestays"],
       rating: 4.9,
       reviews: 245,
@@ -170,7 +171,7 @@ export const experiencesData: ExperiencesData = {
     {
       id: 11,
       title: "Wood Carving Workshop",
-      category: "Arts & Crafts",
+      categoryId: "arts",
       tagIds: ["workshops"],
       rating: 4.6,
       reviews: 45,
@@ -185,7 +186,7 @@ export const experiencesData: ExperiencesData = {
     {
       id: 12,
       title: "Tailor-Made Clothing",
-      category: "Local Life & Markets",
+      categoryId: "local-life",
       tagIds: ["local-life"],
       rating: 4.7,
       reviews: 310,
@@ -218,7 +219,7 @@ export const experiencesTeaserData: BucketTeaserData = {
   cards: experiencesData.items.slice(0, 3).map((item) => ({
     id: `exp-${item.id}`,
     title: item.title,
-    tag: item.category,
+    tag: CATEGORY_BY_ID[item.categoryId].full,
     imageUrl: item.imageUrl,
     count: item.duration,
     description: item.howTo,
