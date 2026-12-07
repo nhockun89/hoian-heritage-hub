@@ -89,7 +89,14 @@ GRANT USAGE ON SCHEMA public TO hoian_app;
 SQL
 
 log "nginx site"
-sed "s/__DOMAIN__/${DOMAIN}/g" "${SCRIPT_DIR}/nginx/balebloom.conf" \
+if [[ -f "/etc/letsencrypt/live/${DOMAIN}/fullchain.pem" ]]; then
+  NGINX_TEMPLATE="balebloom-tls.conf"
+  echo "existing certificate found; installing the TLS config"
+else
+  NGINX_TEMPLATE="balebloom.conf"
+  echo "no certificate yet; installing the HTTP bootstrap"
+fi
+sed "s/__DOMAIN__/${DOMAIN}/g" "${SCRIPT_DIR}/nginx/${NGINX_TEMPLATE}" \
   > /etc/nginx/sites-available/hoian
 ln -sfn /etc/nginx/sites-available/hoian /etc/nginx/sites-enabled/hoian
 rm -f /etc/nginx/sites-enabled/default

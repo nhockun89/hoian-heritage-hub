@@ -78,9 +78,10 @@ Result: Let's Encrypt cert for both names, HTTP → HTTPS redirect, renewal
 timer active. Cloudflare can stay proxied; its SSL mode must be **Full** or
 **Full (strict)** so it accepts the origin certificate.
 
-**Trap:** re-running `provision.sh` rewrites the nginx site with the HTTP-only
-bootstrap. Run certbot again after any re-provision. Do not delete
-`/etc/letsencrypt`.
+**Reprovision behavior:** `provision.sh` installs the HTTP bootstrap only when
+no certificate exists. If `/etc/letsencrypt/live/<domain>/fullchain.pem` is
+present, it installs `nginx/balebloom-tls.conf` instead, so re-provisioning
+keeps HTTPS. Do not delete `/etc/letsencrypt`.
 
 ## Verified live state (2026-12-07)
 

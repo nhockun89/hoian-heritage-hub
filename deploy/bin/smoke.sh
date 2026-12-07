@@ -4,7 +4,7 @@ set -euo pipefail
 
 health_ok=0
 for _ in $(seq 1 40); do
-  if curl -fsS --max-time 2 http://127.0.0.1:3005/api/health | grep -q '"db":"up"'; then
+  if curl -fsS --max-time 2 http://127.0.0.1:3005/api/health 2>/dev/null | grep -q '"db":"up"'; then
     health_ok=1
     break
   fi
