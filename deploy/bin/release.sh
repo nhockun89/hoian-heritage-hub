@@ -25,7 +25,9 @@ rollback() {
     set -a; # shellcheck disable=SC1091
     . "${BASE}/shared/api.env"; set +a
     env PATH="${NODE_BIN}:${PATH}" PM2_HOME="/home/hoian/.pm2" \
-      pm2 reload hoian-api --update-env >/dev/null 2>&1 || true
+      pm2 delete hoian-api >/dev/null 2>&1 || true
+    env PATH="${NODE_BIN}:${PATH}" PM2_HOME="/home/hoian/.pm2" \
+      pm2 start "${previous}/deploy/system/ecosystem.config.cjs" --update-env >/dev/null 2>&1 || true
   fi
   exit 1
 }
