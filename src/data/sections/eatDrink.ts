@@ -32,7 +32,7 @@ export const eatDrinkTeaserData: BucketTeaserData = {
       title: "Banh Mi Hoi An",
       tag: "Street Food",
       imageUrl:
-        "https://images.unsplash.com/photo-1600454309261-3dc9b7594592?w=600&q=80",
+        "https://images.unsplash.com/photo-1715925717159-92e29c32ad06?w=600&q=80",
       count: "$",
       description: "Crispy baguettes with savory pork and fresh local herbs.",
     },

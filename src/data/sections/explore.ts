@@ -41,7 +41,7 @@ export const exploreTeaserData: BucketTeaserData = {
       title: "Hidden Gems",
       tag: "Off the beaten path",
       imageUrl:
-        "https://images.unsplash.com/photo-1600454309261-3dc9b7594592?w=600&q=80",
+        "https://images.unsplash.com/photo-1528127269322-539801943592?w=600&q=80",
       description: "Secluded spots and local secrets the guidebooks miss.",
     },
     {

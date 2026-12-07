@@ -53,9 +53,10 @@ A facet attached to a place through the `place_tags` junction table
 `era` (time period), `feature` (offering: cafes, workshops), and
 `neighborhood` (where: old-town, cam-thanh). Tags power filtering —
 chips, dropdowns, `?tag=` URLs — and the bucket sub-items. The
-canonical list is planned as `TAGS` in `src/domain/tags.ts`; today
-tags exist only as DB rows and the footer's `popularTags` display
-text.
+canonical list is `TAGS` in `src/domain/tags.ts`; it feeds the nav
+dropdowns, bucket sub-items, footer popular tags, and future filter
+chips. The `tags` database table is seeded with a subset of these
+rows today.
 _Avoid_: label, keyword, filter.
 
 **TagType**:

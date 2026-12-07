@@ -35,7 +35,7 @@ export const foodData: FoodData = {
       description:
         "Crispy baguettes filled with savory pork, pate, and a symphony of fresh local herbs.",
       imageUrl:
-        "https://images.unsplash.com/photo-1600454309261-3dc9b7594592?w=600&q=80",
+        "https://images.unsplash.com/photo-1715925717159-92e29c32ad06?w=600&q=80",
       price: "$",
       cuisine: "Street Food",
       location: "Best: Madame Khanh (The Banh Mi Queen)",

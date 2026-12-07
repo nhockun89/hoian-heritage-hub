@@ -1,10 +1,10 @@
 # Hoi An Heritage Hub
 
-A curated heritage tourism web app for **Hoi An, Vietnam** — built with React 19, TypeScript, Vite, Tailwind CSS v4, Supabase, and Drizzle ORM.
+A curated heritage tourism site for **Hoi An, Vietnam** — a single long-scroll homepage that presents the town as a "living museum" of Japanese, Chinese, and European cultural fusion: heritage sites, artisan food, lantern-lit streets, itineraries, local secrets, and a community-driven content model with moderated submissions.
 
-The site presents Hoi An as a "living museum" of Japanese, Chinese, and European cultural fusion: heritage sites, artisan food, lantern-lit streets, day-by-day itineraries, local secrets, and a community-driven content model with moderated submissions.
+Built with **React 19, TypeScript, Vite 8, Tailwind CSS v4, Supabase, and Drizzle ORM**.
 
-> Status: **Frontend + content data layer in place.** Database schema, migrations, and typed ORM are wired; live Supabase integration of components is a future phase. Current page content is driven by `src/data/mockData.ts`.
+> **Status:** the homepage is fully implemented from per-section data files in `src/data/sections/`. The PostgreSQL schema (11 tables), migrations, Zod contracts, and Drizzle types are in place and tested, but the UI is **not** wired to the database yet. There is no router and no backend server — the browser bundle is static.
 
 ---
 
@@ -15,6 +15,7 @@ The site presents Hoi An as a "living museum" of Japanese, Chinese, and European
 - [Quick Start](#quick-start)
 - [Available Scripts](#available-scripts)
 - [Project Structure](#project-structure)
+- [Page Composition](#page-composition)
 - [Environment Variables](#environment-variables)
 - [Database & Migrations](#database--migrations)
 - [Working with Data](#working-with-data)
@@ -22,85 +23,78 @@ The site presents Hoi An as a "living museum" of Japanese, Chinese, and European
 - [Theming](#theming)
 - [Content Authoring](#content-authoring)
 - [Code Conventions](#code-conventions)
-- [Roadmap](#roadmap)
 - [Documentation](#documentation)
+- [Roadmap](#roadmap)
+- [Troubleshooting](#troubleshooting)
 
 ---
 
 ## Stack
 
-| Layer        | Tool                                      |
-| ------------ | ----------------------------------------- |
-| UI           | React 19, TypeScript 6                    |
-| Build        | Vite 8, `@vitejs/plugin-react` (Oxc)      |
-| Styling      | Tailwind CSS v4 (CSS-first config)        |
-| Icons        | Material Symbols Outlined (via Google Fonts) |
-| Typeface     | Noto Serif (display) + Manrope (body)    |
-| Database     | PostgreSQL (Supabase local or remote)     |
-| ORM          | Drizzle ORM + `drizzle-kit`               |
-| BaaS         | Supabase (Auth, Storage, PostgREST, RLS)  |
-| Validation   | Zod                                       |
-| Testing      | Vitest                                    |
-| Linting      | ESLint flat config + `typescript-eslint`  |
+| Layer        | Tool                                             |
+| ------------ | ------------------------------------------------ |
+| UI           | React 19, TypeScript ~6.0                        |
+| Build        | Vite 8, `@vitejs/plugin-react` (Oxc)             |
+| Styling      | Tailwind CSS v4 (CSS-first `@theme` config)      |
+| Icons        | Material Symbols Outlined (Google Fonts)         |
+| Typefaces    | Fraunces (headline/display) + Manrope (body/label) |
+| Database     | PostgreSQL (Supabase local or remote)            |
+| ORM          | Drizzle ORM + `drizzle-kit`                      |
+| BaaS         | Supabase (Auth, Storage, PostgREST, RLS)         |
+| Validation   | Zod                                              |
+| Testing      | Vitest (node environment)                        |
+| Linting      | ESLint flat config + `typescript-eslint`         |
 
 ---
 
 ## Prerequisites
 
-- **Node.js ≥ 20** (project uses Vite 8 and TS 6)
+- **Node.js ≥ 20** (Vite 8 and TypeScript 6 need it)
 - **npm** (or pnpm / yarn — examples use npm)
 
-### Optional
+Optional, only for database work:
 
-- **Supabase CLI** — only if you want to run the database locally (`brew install supabase/tap/supabase`)
-- **PostgreSQL 14+** with the `pgcrypto` extension — the frontend runs without it
+- **Supabase CLI** — `brew install supabase/tap/supabase`
+- **PostgreSQL 14+** with the `pgcrypto` extension
 
 ---
 
 ## Quick Start
 
-The frontend is fully standalone — no database, no env vars needed:
+The frontend is standalone — no database, no env vars:
 
 ```bash
-# 1. Clone and install
 git clone <your-fork-url> hoian-heritage-hub
 cd hoian-heritage-hub
 npm install
-
-# 2. Start the dev server
 npm run dev
 ```
 
-Open **http://localhost:5173** in your browser. The page renders the homepage (Navigation, Hero, 5 bucket teasers, PhotoGallery, Newsletter, Footer) from `src/data/sections/` — no DB required.
+Open **http://localhost:5173**. The homepage renders Navigation, Hero, and 12 content sections plus Footer, all from `src/data/sections/`.
 
 ### With a local database (optional)
 
-If you want to run the database alongside:
-
 ```bash
-# Set up env vars
-cp .env.example .env        # then edit .env (see Environment Variables below)
-
-# Apply migrations
+cp .env.example .env        # edit DATABASE_URL and Supabase keys
 supabase start
-supabase db reset            # applies all 5 migrations + seed data
-
-# Run tests that need a DB
-npm test
+supabase db reset           # replays the 6 migrations + seed data
+npm test                    # includes the DB-backed contract tests
 ```
 
 ---
 
 ## Available Scripts
 
-| Script          | What it does                                                    |
-| --------------- | --------------------------------------------------------------- |
-| `npm run dev`   | Start Vite dev server with HMR on `http://localhost:5173`       |
-| `npm run build` | TypeScript project-references build (`tsc -b`) + Vite production build |
-| `npm run preview`| Preview the production build locally                          |
-| `npm start`     | Alias of `npm run preview`                                      |
-| `npm run lint`  | Run ESLint over the project                                     |
-| `npm test`      | Run Vitest test suite once (tests/db, tests/domain, tests/data) |
+| Script            | What it does                                                       |
+| ----------------- | ------------------------------------------------------------------ |
+| `npm run dev`     | Vite dev server with HMR on `http://localhost:5173`                |
+| `npm run build`   | `tsc -b` (app + node + backend projects) then `vite build`         |
+| `npm run preview` | Serve the production build on `http://localhost:4173`              |
+| `npm start`       | Alias of `npm run preview`                                         |
+| `npm run lint`    | ESLint over the whole repo                                         |
+| `npm test`        | Vitest run once (`tests/data`, `tests/domain`, `tests/db`)         |
+
+`npm run build`, `npm run lint`, and `npm test` are the three gates; all pass at HEAD.
 
 ---
 
@@ -108,93 +102,123 @@ npm test
 
 ```
 hoian-heritage-hub/
-├── index.html                  # Vite entry HTML; loads Noto Serif + Manrope + Material Symbols
+├── index.html                  # Vite entry; Google Fonts links (Fraunces, Manrope, Material Symbols)
 ├── package.json
-├── tsconfig.json               # Solution-style: references app/node/backend
-├── tsconfig.app.json           # Frontend build (excludes src/db, src/lib)
-├── tsconfig.backend.json       # Server/DB build (src/db, src/lib, tests, drizzle.config)
+├── tsconfig.json               # Solution-style references: app / node / backend
+├── tsconfig.app.json           # Browser bundle: components, data, App, main; excludes src/db + src/lib
+├── tsconfig.backend.json       # src/db, src/domain, src/lib, tests, drizzle.config (@/ alias)
 ├── tsconfig.node.json          # Vite config + scripts
 ├── vite.config.ts              # Vite + React plugin
-├── vitest.config.ts            # Vitest (node env, @/ path alias)
+├── vitest.config.ts            # Node environment + @/ alias
 ├── drizzle.config.ts           # drizzle-kit: schema=src/db/schema.ts, out=./drizzle
 ├── postcss.config.js           # Tailwind v4 via @tailwindcss/postcss
 ├── eslint.config.js            # Flat config: js + ts + react-hooks + react-refresh
 │
-├── public/                     # Static assets served as-is (favicon, icons, etc.)
+├── public/                     # favicon.svg + unused Vite starter SVGs
 │
 ├── src/
 │   ├── main.tsx                # React 19 root + StrictMode
-│   ├── App.tsx                 # Composes the page from section components
-│   ├── App.css                 # Legacy styles (kept for compatibility)
-│   ├── index.css               # Tailwind import + @theme color tokens (Material 3 palette)
+│   ├── App.tsx                 # Page composition (see Page Composition)
+│   ├── App.css                 # Legacy; not imported
+│   ├── index.css               # Tailwind import, @theme tokens, base + component layers
 │   │
-│   ├── assets/                 # Bundled images (hero.png, etc.)
+│   ├── assets/                 # hero.png + unused Vite starter SVGs
 │   │
-│   ├── components/             # 7 presentational components
+│   ├── components/             # 14 sections + Reveal utility (all default-exported except Reveal)
 │   │   ├── Navigation.tsx
 │   │   ├── HeroSection.tsx
-│   │   ├── BucketTeaserSection.tsx    # Rendered 5× (one per bucket)
+│   │   ├── HeritageSection.tsx
+│   │   ├── ThisMonthSection.tsx
+│   │   ├── DiscoverSection.tsx
+│   │   ├── HowToExplore.tsx
+│   │   ├── ItinerarySection.tsx
+│   │   ├── ExperiencesDirectory.tsx
+│   │   ├── LocalSecretsSection.tsx
+│   │   ├── FeaturedSection.tsx          # Rendered twice: variant="bridge" | "green"
+│   │   ├── FoodSection.tsx
 │   │   ├── PhotoGallerySection.tsx
 │   │   ├── NewsletterSection.tsx
 │   │   ├── Footer.tsx
-│   │   └── Reveal.tsx                 # Utility: fades children in on scroll
+│   │   └── Reveal.tsx                   # Named export; per-element IntersectionObserver
 │   │
 │   ├── data/
-│   │   ├── mockData.ts         # Legacy shim (re-exports per-section data)
-│   │   └── sections/           # Per-section data files (hero, discover, explore, …)
+│   │   ├── mockData.ts         # Legacy re-export shim over ./sections (still used by 11 components)
+│   │   └── sections/           # One typed const per section + index.ts barrel
+│   │       ├── hero.ts, heritage.ts, thisMonth.ts, discover.ts, discoverBucket.ts,
+│   │       ├── howToExplore.ts, itinerary.ts, experiences.ts, localSecrets.ts,
+│   │       ├── featured.ts, food.ts, photoGallery.ts, newsletter.ts, footer.ts
+│   │       └── explore.ts, eatDrink.ts, stays.ts, stories.ts   # Bucket teaser data (not rendered)
+│   │
+│   ├── domain/                 # Browser-safe single sources of truth
+│   │   ├── taxonomy.ts         # CATEGORIES (7) + CategoryId, CATEGORY_BY_ID
+│   │   ├── buckets.ts          # BUCKETS (5) + sub-item tag ids
+│   │   ├── tags.ts             # TAGS, TagId, groups, era tags
+│   │   ├── vocabulary.ts       # DB enums as `as const` arrays (+ SQL_CHECK_LOCATIONS)
+│   │   ├── types.ts            # Page-level prop contracts (HeroData, DiscoverData, …)
+│   │   └── tokens.ts           # TOKENS_BY_THEME: per-ColorTheme class strings
 │   │
 │   ├── db/
 │   │   ├── index.ts            # Drizzle client bound to DATABASE_URL (postgres-js)
-│   │   ├── schema.ts           # 11 tables: locations, categories, tags, places, contributors,
-│   │   │                       #           placeTags, placeContents, placeMedia,
-│   │   │                       #           placeMediaAssignments, localVoices, submissions
-│   │   ├── types.ts            # Inferred Insert/Select types + ContentJson discriminated union
-│   │   └── validations.ts      # Zod enums + per-type content_json schemas + validator
+│   │   ├── schema.ts           # 11 tables (locations → submissions)
+│   │   ├── types.ts            # Inferred row types + ContentJson discriminated union
+│   │   └── validations.ts      # Zod enums + per-content-type schemas + validateContentJson()
 │   │
 │   └── lib/
-│       ├── supabase.ts         # createClient wired to NEXT_PUBLIC_SUPABASE_URL/ANON_KEY
+│       ├── supabase.ts         # Browser Supabase client (NEXT_PUBLIC_* env names)
 │       └── utils.ts            # slugify, eraDisplayName, enum re-exports
 │
-├── supabase/
-│   └── migrations/             # 6 hand-written SQL files (see Database & Migrations)
-│       ├── 00001_initial_schema.sql
-│       ├── 00002_seed_data.sql
-│       ├── 00003_triggers_and_guards.sql
-│       ├── 00004_rls_policies.sql
-│       ├── 00005_category_taxonomy_update.sql
-│       └── 00006_tag_type_update.sql
-│
+├── supabase/migrations/        # 6 hand-written SQL migrations (source of truth for the DB)
 ├── tests/
-│   ├── data/                   # Cross-section + bucket-teaser invariants
-│   │   ├── bucketTeasers.test.ts
-│   │   └── sections.test.ts
-│   ├── db/                     # Schema, vocabulary, Zod validation
-│   │   ├── schema.test.ts
-│   │   ├── validations.test.ts
-│   │   └── vocabulary.test.ts
-│   └── domain/                # Taxonomy, buckets, types
-│       ├── buckets.test.ts
-│       ├── taxonomy.test.ts
-│       └── types.test.ts
+│   ├── data/                   # Cross-section invariants, bucket teasers, discover buckets
+│   ├── domain/                 # Taxonomy, buckets, tags, page-level types
+│   └── db/                     # Schema, Zod validations, vocabulary ↔ SQL CHECK agreement
 │
-└── research-data-templates/    # Authoring templates for content contributors
-    ├── v1/                     # Legacy: combined .docx + .xlsx
-    ├── v2/                     # Combined .docx + .xlsx (revised)
-    └── v3/                     # Split per-table workbooks (content, core-places,
-                                # local-voices, media)
+├── research-data-templates/    # Contributor workbooks; v3 (split per table) is current
+├── docs/                       # DESIGN_NOTES, tag-bucket ideas, superpowers specs/plans
+├── CODEBASE_GUIDE.md           # New-developer walkthrough
+├── CONTEXT.md                  # Domain glossary (Section, Taxonomy, Bucket, Tag, …)
+└── AGENTS.md                   # Instructions for coding agents working in this repo
 ```
+
+---
+
+## Page Composition
+
+`src/App.tsx` renders, in order:
+
+| # | Section | Data source | Notes |
+| - | ------- | ----------- | ----- |
+| — | `Navigation` | `BUCKETS` + `TAGS` | Fixed header; scrolled state; hover dropdowns |
+| 1 | `HeroSection` | `heroData` | Search overlay + category pills; hero image |
+| 2 | `HeritageSection` | `heritageData` | "The Essence of Vietnam" stats |
+| 3 | `ThisMonthSection` | `thisMonthData` | "What is Happening Now" events |
+| 4 | `DiscoverSection` | `discoverBucketData` | 4-card bento "Discover Your Path" |
+| 5 | `HowToExplore` | `howToExploreData` | 4-step guide |
+| 6 | `ItinerarySection` | `itineraryData` | "How to Spend 24 Hours" timeline |
+| 7 | `ExperiencesDirectory` | `experiencesData` | Tag-filterable activity grid |
+| 8 | `LocalSecretsSection` | `localSecretsData` | "What the Guidebooks Miss" |
+| 9 | `FeaturedSection variant="bridge"` | `featuredData[bridge]` | Japanese Covered Bridge story |
+| 10 | `FeaturedSection variant="green"` | `featuredData[green]` | Cam Thanh basket-boat story |
+| 11 | `FoodSection` | `foodData` | "Savor the Story" dish cards |
+| 12 | `PhotoGallerySection` | `photoGalleryData` | Category-filtered gallery |
+| 13 | `NewsletterSection` | `newsletterData` | Email capture |
+| — | `Footer` | `footerData` | Sitemap columns, socials, popular tags |
+
+`Reveal` is a wrapper, not a section: it owns one `IntersectionObserver` per instance and adds `reveal-on-scroll` → `is-visible`. The old document-wide `useScrollReveal` hook is gone; do not reintroduce it.
+
+`exploreTeaserData`, `eatDrinkTeaserData`, `staysTeaserData`, and `storiesTeaserData` remain exported for future per-bucket landing pages but are not rendered on the homepage.
 
 ---
 
 ## Environment Variables
 
-Copy `.env.example` to `.env` and fill in:
+Copy `.env.example` to `.env`:
 
 ```env
 # PostgreSQL connection string used by Drizzle (src/db/index.ts)
 DATABASE_URL=postgresql://postgres:password@localhost:5432/hoian_heritage_hub
 
-# Supabase project (browser-safe, prefixed NEXT_PUBLIC_ to match existing code)
+# Supabase project (NEXT_PUBLIC_* names are historical)
 NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
 
@@ -202,50 +226,62 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
 SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
 ```
 
-> **Naming note:** the variables are prefixed `NEXT_PUBLIC_` for historical reasons; this project does **not** use Next.js. Vite reads any `VITE_`-prefixed env at build time, and the Supabase client uses `process.env.*` (which Vite exposes for `NEXT_PUBLIC_*` only because of the `import.meta.env` substitution). If you migrate to Vite-native env vars, rename the references in `src/lib/supabase.ts`.
+> **Naming note:** the `NEXT_PUBLIC_` prefix is historical — this is a Vite app, not Next.js. Vite does **not** inline `process.env` for arbitrary prefixes; `src/lib/supabase.ts` reads `process.env.*`, so these names only work where a bundler/runtime injects them. If you migrate to Vite-native env vars, switch to `import.meta.env.VITE_*` and rename the keys in `.env.example` and the hosting provider together.
 
 ---
 
 ## Database & Migrations
 
-The schema is **manually authored SQL** in `supabase/migrations/` (not generated by `drizzle-kit`) — see the comment in `00001_initial_schema.sql`. Eleven tables, three groups:
+The schema is **hand-authored SQL** in `supabase/migrations/` (not generated by `drizzle-kit`). Eleven tables in four groups:
 
-- **Lookup tables (text PKs):** `locations`, `categories`, `tags`
-- **Content tables (uuid PKs):** `places`, `contributors`, `placeContents`, `placeMedia`
-- **Junction tables:** `placeTags`, `placeMediaAssignments`
-- **Community tables:** `localVoices`, `submissions`
+- **Lookup (text PKs):** `locations`, `categories`, `tags`
+- **Content (uuid PKs):** `places`, `contributors`, `place_contents`, `place_media`
+- **Junctions:** `place_tags`, `place_media_assignments`
+- **Community:** `local_voices`, `submissions`
 
 Constraints of note (enforced in SQL and mirrored in Drizzle):
-- `categories.color_theme` ∈ `('heritage', 'food', 'nature', 'activity')`
-- `place_contents.type` ∈ `('history', 'comparison', 'story', 'tip', 'highlight')`
-- `place_media.type` ∈ `('photo-past', 'photo-present', 'video', 'audio', 'document')`
-- `submissions.status` defaults to `pending`; `submissions.type = 'new_place'` requires `place_id IS NULL`
+- `categories.color_theme` ∈ `heritage | food | nature | activity`
+- `place_contents.type` ∈ `history | comparison | story | tip | highlight`
+- `place_media.type` ∈ `photo-past | photo-present | video | audio | document`
+- `tags.type` ∈ `theme | era | feature | neighborhood`
+- `submissions.status` defaults to `pending`; `type = 'new_place'` requires `place_id IS NULL`
 
-Row-Level Security policies are defined in `00004_rls_policies.sql`.
+RLS policies live in `00004_rls_policies.sql`.
 
-### Generating Drizzle types
+| Migration | Purpose |
+| --------- | ------- |
+| `00001_initial_schema.sql` | All 11 tables, CHECK constraints, indexes, FKs |
+| `00002_seed_data.sql` | Seed locations, categories, sample places/tags |
+| `00003_triggers_and_guards.sql` | `updated_at` maintenance + guard triggers |
+| `00004_rls_policies.sql` | Row-Level Security |
+| `00005_category_taxonomy_update.sql` | Refined category taxonomy / `color_theme` CHECK |
+| `00006_tag_type_update.sql` | Added `neighborhood` tag type + 6 seed tags |
+
+**Order matters.** Apply numerically, or use `supabase db reset` locally.
+
+If you change `src/db/schema.ts`, compare against the manual SQL:
 
 ```bash
-# Drizzle is configured (drizzle.config.ts) but migrations are hand-written.
-# If you change schema.ts, generate the SQL diff with:
-npx drizzle-kit generate
-# Then either adopt the generated SQL or keep the manual migrations — they must
-# stay in lockstep. The current contract is: schema.ts ↔ 00001_initial_schema.sql.
+npx drizzle-kit generate   # writes a diff to ./drizzle; reconcile by hand
 ```
+
+The contract is `schema.ts` ↔ `00001_initial_schema.sql` ↔ `src/db/validations.ts`, enforced by `tests/db/vocabulary.test.ts` and `tests/db/schema.test.ts`.
 
 ---
 
 ## Working with Data
 
-Today, every section reads from `src/data/mockData.ts`. The shape of the data mirrors the long-term goal of feeding the UI from the database.
-
-**Pattern to follow when wiring a section to the DB:**
+Components consume **page-level types** from `src/domain/types.ts`. Producers are the per-section consts in `src/data/sections/`; the planned live producer is a Supabase adapter.
 
 ```ts
-// Example: switching a section to live data
+// Today
+import { heroData } from "@/data/sections";
+// Legacy path still used by 11 components: import { heroData } from "../data/mockData";
+
+// Future: live data
 import { db } from "@/db";
 import { places } from "@/db/schema";
-import { eq, and } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 
 const featured = await db
   .select()
@@ -253,95 +289,116 @@ const featured = await db
   .where(and(eq(places.published, true), eq(places.location_id, "hoian")));
 ```
 
-The `ContentJson` discriminated union in `src/db/types.ts` matches the Zod schemas in `src/db/validations.ts` — when reading `place_contents.content_json`, parse it through `validateContentJson(type, data)` from `validations.ts` for type-safe access.
+`place_contents.content_json` is `jsonb`; parse it through `validateContentJson(type, data)` from `src/db/validations.ts` before use. `ContentJson` in `src/db/types.ts` mirrors the Zod schemas so TypeScript narrows correctly.
+
+**Adding a category** (one-file change for the UI): add to `CATEGORIES` in `src/domain/taxonomy.ts`. Discover cards, experiences filters, nav, hero pills, and footer derive from it. If it must exist in the database, add the matching row/CHECK in a migration.
+
+**Adding a tag**: extend `TagId` + `TAGS` in `src/domain/tags.ts`. Bucket sub-items reference tag ids — never duplicate the list.
 
 ---
 
 ## Testing
 
 ```bash
-npm test              # one-shot run (CI)
+npm test        # vitest run — 10 files, 111 tests
 ```
 
-Test files live in `tests/db/`, `tests/data/`, and `tests/domain/`, exercising the data and domain layers (schema, vocabulary, Zod validation, cross-section invariants, bucket teasers, taxonomy, buckets, types). There is no component-level test suite yet; add Vitest + Testing Library as components are wired to live data.
+| Area | Files | What they pin |
+| ---- | ----- | ------------- |
+| `tests/data/` | `sections.test.ts`, `bucketTeasers.test.ts`, `discoverBucket.test.ts` | Cross-section invariants (7 categories agree across hero/discover/footer), bucket teaser shape, 4-card discover set |
+| `tests/domain/` | `taxonomy.test.ts`, `buckets.test.ts`, `tags.test.ts`, `types.test.ts` | Data-axis vs browse-axis rules, unique ids, tag references resolve |
+| `tests/db/` | `schema.test.ts`, `validations.test.ts`, `vocabulary.test.ts` | Drizzle schema shape, Zod contracts, vocabulary ↔ SQL CHECK agreement |
+
+There are **no component tests** yet (no jsdom/Testing Library dependency). Add them when sections start consuming live data.
 
 ---
 
 ## Theming
 
-Tailwind v4 with CSS-first config. The full Material 3-style color palette is defined as `@theme` tokens in `src/index.css`:
+Tailwind v4 CSS-first config. All tokens live in the `@theme { … }` block of `src/index.css`:
 
 - `primary` / `primary-container` — warm gold (heritage)
 - `secondary` / `secondary-container` — teal (nature)
 - `tertiary` / `tertiary-container` — amber (food)
-- `surface-*` / `on-*` — warm-neutral backgrounds and ink
-- `error` / `error-container` — standard error pair
+- `surface-*` / `on-*` — warm neutrals and ink
+- Spacing tokens: `--spacing-margin-mobile`, `--spacing-margin-desktop`, `--spacing-section-gap`, `--spacing-gutter`
+- Fonts: `--font-headline` / `--font-display-lg` (Fraunces), `--font-body` / `--font-label` (Manrope)
+- Animations: `--animate-breath`, `--animate-lantern-glow`, `--animate-pulse-slow`
 
-Use the semantic tokens in components (e.g. `bg-primary-container text-on-primary-container`) rather than raw hex values. The hard-coded color classes in `src/data/mockData.ts` are a known debt to migrate.
+Use the semantic tokens in components. Per-category accent classes are centralized in `TOKENS_BY_THEME` (`src/domain/tokens.ts`) — look up with `tokens.tag(category.color)` instead of writing hex classes.
 
-Custom fonts are loaded from Google Fonts in `index.html`:
-- **Display:** `Noto Serif` — used for headlines and section titles
-- **Body:** `Manrope` — used for paragraph and UI text
-- **Icons:** `Material Symbols Outlined` — used as the icon set across components
+Fonts load from Google Fonts in `index.html`. Use the v2 API tuple syntax for multi-axis families; a malformed query returns HTTP 400 and silently leaves the fallback font in place.
 
 ---
 
 ## Content Authoring
 
-`research-data-templates/` holds contributor-facing templates for populating the database. Three versions exist; **v3 is current** and is split by table for clean imports:
+`research-data-templates/` holds contributor workbooks. **v3 is current** and split per table:
 
-- `v3-core-places.xlsx` — place records (name, address, category, location, lat/lng, etc.)
-- `v3-content.xlsx` — `place_contents` rows (history, story, tip, highlight, comparison)
-- `v3-media.xlsx` — `place_media` rows (photo-past, photo-present, video, audio, document)
-- `v3-local-voices.xlsx` — community quotes and contributor attributions
+- `v3-core-places.xlsx` — place records
+- `v3-content.xlsx` — `place_contents` rows
+- `v3-media.xlsx` — `place_media` rows
+- `v3-local-voices.xlsx` — quotes and attributions
 
-The older `v1/` and `v2/` directories are kept for reference but should not be used for new content.
+`v1/` and `v2/` are reference only.
 
 ---
 
 ## Code Conventions
 
-- **TypeScript:** strict, no `any` in new code. `verbatimModuleSyntax` and `erasableSyntaxOnly` are on — use `import type` for type-only imports.
-- **Path alias:** `@/*` → `src/*` (configured in `tsconfig.backend.json` and `vitest.config.ts`; the Vite/TS-app config does not include the alias — the backend and tests do, the UI does not currently need it).
-- **Components:** functional, default-exported, presentational. Data comes from `src/data/mockData.ts` until live wiring lands.
-- **No comments** unless absolutely required to explain non-obvious intent.
-- **Linting:** `npm run lint` must pass before opening a PR.
-- **Three TypeScript projects** (app / node / backend) — the solution-style `tsconfig.json` keeps builds incremental and scoped.
-
----
-
-## Roadmap
-
-- [ ] Wire sections to live Supabase queries (replace `mockData.ts` reads)
-- [ ] Add Supabase Auth for the contributor / admin flows
-- [ ] Build admin moderation UI for `submissions` (currently pending/approved/rejected only)
-- [ ] Add Vitest + Testing Library for component tests
-- [ ] i18n (English + Vietnamese) — schema and content templates already separate prose from metadata
-- [ ] Lighthouse pass and image optimization pipeline
+- **TypeScript strict**, no `any` in new code. `verbatimModuleSyntax` and `erasableSyntaxOnly` are on — use `import type`.
+- **Three TS projects.** Frontend = `tsconfig.app.json` (excludes `src/db` and `src/lib`). Backend/tests = `tsconfig.backend.json`. The `@/*` alias exists **only** in the backend project and Vitest — frontend code uses relative imports.
+- **Components** are functional, default-exported, presentational. Only `Navigation`, `HeroSection`, `ItinerarySection`, `ExperiencesDirectory`, `PhotoGallerySection`, `NewsletterSection`, and `Reveal` hold local state; none fetch.
+- **Single sources of truth:** categories → `taxonomy.ts`, buckets → `buckets.ts`, tags → `tags.ts`, DB enums → `vocabulary.ts`, colors → `tokens.ts` + `index.css`. Never inline a second copy.
+- **No comments** unless they explain non-obvious intent. Several existing files carry design rationale in headers; keep them accurate when changing behavior.
+- **Lint and tests must pass** before a PR.
 
 ---
 
 ## Documentation
 
-- **[CODEBASE_GUIDE.md](./CODEBASE_GUIDE.md)** — deep dive into the data model, section-by-section UI map, and contributor workflows.
-- **`supabase/migrations/`** — SQL is the source of truth for the database; comments at the top of each file explain its scope.
-- **`src/db/validations.ts`** — Zod schemas double as machine-readable content contracts.
+- **[CODEBASE_GUIDE.md](./CODEBASE_GUIDE.md)** — walkthrough of the data model and how to make common changes.
+- **[CONTEXT.md](./CONTEXT.md)** — domain glossary (Section, Taxonomy, Bucket, Tag, Vocabulary, ColorTheme, Adapter).
+- **`docs/superpowers/`** — historical specs and plans for the homepage restructure/hybrid design; the rendered page is the source of truth when they disagree.
+- **[AGENTS.md](./AGENTS.md)** — repo rules for coding agents.
+
+---
+
+## Roadmap
+
+- [ ] Wire sections to live Supabase queries (replace `src/data/sections/*` reads; retire `mockData.ts`)
+- [ ] Add a router and per-bucket landing pages (teaser data already exists)
+- [ ] Supabase Auth for contributor / admin flows
+- [ ] Admin moderation UI for `submissions`
+- [ ] Component tests (Vitest + Testing Library)
+- [ ] i18n (English + Vietnamese)
+- [ ] Lighthouse pass and an image pipeline (local assets instead of Unsplash hotlinks)
 
 ---
 
 ## Troubleshooting
 
 **`npm run dev` fails with "Cannot find native binding"**
-Vite 8 uses `rolldown` which ships platform-specific binaries. Delete node_modules and reinstall:
+Vite 8 ships rolldown platform binaries. Reinstall:
+
 ```bash
 rm -rf node_modules package-lock.json && npm install
 ```
 
-**`npx tsc -b` fails on files in `src/db/`**
-The frontend (`tsconfig.app.json`) excludes `src/db` and `src/lib` — those files are for the backend/Supabase project. If you see errors there while working on components, it's expected; the backend project (`tsconfig.backend.json`) covers them.
+**Headlines render in a generic serif**
+The Google Fonts request in `index.html` is malformed (the API returns 400). Use tuple syntax: `Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700`.
+
+**"Cannot find module 'postgres'" in the browser build**
+You imported `src/db` from a component. Use `@supabase/supabase-js` in the browser, or run the query server-side.
+
+**Tailwind class not applying**
+Tailwind v4 scans source files; custom tokens belong in the `@theme` block in `src/index.css`. There is no `tailwind.config.js` by design.
+
+**A section stays invisible after scrolling**
+`<Reveal>` reveals once when its element intersects the viewport. Jumping to the page bottom in one step can skip an element; normal scrolling does not. Check `is-visible` on the element before suspecting CSS.
 
 ---
 
 ## License
 
-Private / unlicensed at this time. Add a `LICENSE` file when the project goes public.
+Private / unlicensed. Add a `LICENSE` file before publishing.

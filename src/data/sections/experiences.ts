@@ -133,7 +133,7 @@ export const experiencesData: ExperiencesData = {
       duration: "1.5 hours",
       price: "$5 - $12",
       imageUrl:
-        "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=600&q=80",
+        "https://images.unsplash.com/photo-1770232303925-b6975e83c3fa?w=600&q=80",
       tag: "Cultural Demo",
       howTo:
         "Visit the Hoi An Silk Village on Nguyen Tat Thanh Street. Watch artisans, try the loom, buy direct.",
@@ -178,7 +178,7 @@ export const experiencesData: ExperiencesData = {
       duration: "3 hours",
       price: "$12 - $20",
       imageUrl:
-        "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=600&q=80",
+        "https://images.unsplash.com/photo-1770232303925-b6975e83c3fa?w=600&q=80",
       tag: "Hands-on",
       howTo:
         "Kim Bong Carpentry Village across the river. Learn traditional joinery from master craftspeople.",

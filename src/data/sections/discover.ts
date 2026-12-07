@@ -64,7 +64,7 @@ const ROWS: readonly DiscoverRow[] = [
     title: "Arts & Crafts",
     description:
       "Discover lantern making, silk weaving, wood carving, and pottery workshops with master artisans.",
-    imageUrl: "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=800&q=80",
+    imageUrl: "https://images.unsplash.com/photo-1770232303925-b6975e83c3fa?w=800&q=80",
     count: 6,
     cta: "Explore 6 Workshops",
     color: "heritage",

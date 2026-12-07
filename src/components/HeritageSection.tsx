@@ -25,7 +25,7 @@ export default function HeritageSection() {
           {stats.map((stat) => (
             <div
               key={stat.label}
-              className="flex-1 bg-surface-container-low rounded-xl p-10 flex flex-col items-center justify-center text-center shadow-sm hover:shadow-md transition-shadow group"
+              className="flex-1 min-w-0 bg-surface-container-low rounded-xl p-6 md:p-10 flex flex-col items-center justify-center text-center shadow-sm hover:shadow-md transition-shadow group"
             >
               <span className="text-[48px] font-headline text-tertiary leading-none transition-transform group-hover:scale-110">
                 {stat.value}

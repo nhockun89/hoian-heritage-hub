@@ -1,32 +1,34 @@
 # Codebase Guide
 
 > A new-developer-friendly walkthrough of how the code is organized, how data flows through the app, and how to make common changes.
-
-If you've just cloned the repo, start with [README.md](./README.md) for setup, then come back here for the **why** behind the layout.
+>
+> Start with [README.md](./README.md) for setup, then come back here for the **why** behind the layout. Domain words are defined in [CONTEXT.md](./CONTEXT.md).
 
 ---
 
 ## 1. The Mental Model in 30 Seconds
 
-The app is a single long-scroll landing page about Hoi An. It's composed of 7 presentational components (Navigation, Hero, 5 bucket teasers via the reusable `BucketTeaserSection`, PhotoGallery, Newsletter, Footer) that read from per-section data files in **`src/data/sections/`** (`mockData.ts` remains as a legacy shim). Behind the scenes, a **typed PostgreSQL schema** (Drizzle + Supabase) is fully defined and tested — but components haven't been wired to it yet.
+The app is a single long-scroll landing page about Hoi An. It is composed in `src/App.tsx` from **14 presentational components** (13 page sections plus Navigation and Footer; `Reveal` is a wrapper, not a section). Every section reads a typed const from **`src/data/sections/`** — either directly or through the legacy `mockData.ts` re-export shim.
+
+Behind the scenes, a **typed PostgreSQL schema** (Drizzle + Supabase), hand-written SQL migrations, and Zod contracts are fully defined and tested — but no component reads the database yet.
 
 ```
-Browser  →  src/components/*.tsx  →  src/data/sections/*.ts
-                                       ↑
-                                   (will be replaced by)
-                                       ↓
-                                    src/db/* + Supabase
+Browser → src/components/*.tsx → src/data/sections/*.ts (via mockData.ts shim)
+                                   ↑
+                              (future live adapter)
+                                   ↓
+                              src/db/* + Supabase
 ```
 
-There are **three TypeScript projects** in this repo (see `tsconfig.json`):
+There are **three TypeScript projects** (see `tsconfig.json`):
 
-| Project         | Config                       | What it covers                              |
-| --------------- | ---------------------------- | ------------------------------------------- |
-| `app`           | `tsconfig.app.json`          | Components, data, hooks, `App.tsx`          |
-| `node`          | `tsconfig.node.json`         | Vite + scripts                              |
-| `backend`       | `tsconfig.backend.json`      | `src/db`, `src/lib`, tests, `drizzle.config` |
+| Project   | Config                 | Covers |
+| --------- | ---------------------- | ------ |
+| `app`     | `tsconfig.app.json`    | Components, data, assets, `App.tsx`, `main.tsx`; excludes `src/db` and `src/lib` |
+| `node`    | `tsconfig.node.json`   | Vite + scripts |
+| `backend` | `tsconfig.backend.json`| `src/db`, `src/domain`, `src/lib`, tests, `drizzle.config`; owns the `@/*` alias |
 
-`src/db` and `src/lib` are **excluded** from the app build on purpose — they reference `node:process` and `postgres`, which the browser bundle shouldn't pull in.
+`src/db` and `src/lib` are excluded from the app build on purpose — they reference `node:process` and `postgres`, which the browser bundle must not pull in.
 
 ---
 
@@ -34,127 +36,143 @@ There are **three TypeScript projects** in this repo (see `tsconfig.json`):
 
 Reading `src/App.tsx` top to bottom:
 
-| Order | Component                | Purpose                                                                | Data source              |
-| ----- | ------------------------ | ---------------------------------------------------------------------- | ------------------------ |
-| 1     | `Navigation`             | Sticky header with hover dropdowns of each bucket's tag sub-items     | `BUCKETS` + `TAGS`       |
-| 2     | `HeroSection`            | Headline, 5 bucket quick-jump pills, search bar, hero image           | `heroData`               |
-| 3     | `BucketTeaserSection`    | Explore bucket teaser (highlight cards + "Explore All")               | `exploreTeaserData`      |
-| 4     | `BucketTeaserSection`    | Eat & Drink bucket teaser                                              | `eatDrinkTeaserData`     |
-| 5     | `BucketTeaserSection`    | Experiences bucket teaser                                              | `experiencesTeaserData`  |
-| 6     | `BucketTeaserSection`    | Places to Stay bucket teaser                                           | `staysTeaserData`        |
-| 7     | `BucketTeaserSection`    | Stories bucket teaser                                                  | `storiesTeaserData`      |
-| 8     | `PhotoGallerySection`    | Categorized mood-board gallery (All / Lanterns / Streets / …)         | `photoGalleryData.photos`|
-| 9     | `NewsletterSection`      | Email capture for monthly insider guide                                | `newsletterData`         |
-| 10    | `Footer`                 | 5 bucket sitemap columns + contact + social                            | `footerData`             |
+| Order | Component | Purpose | Data source |
+| ----- | --------- | ------- | ----------- |
+| — | `Navigation` | Fixed header, hover dropdowns of bucket sub-items | `BUCKETS` + `TAGS` |
+| 1 | `HeroSection` | Headline, search overlay, category pills, CTAs | `heroData` |
+| 2 | `HeritageSection` | "The Essence of Vietnam" editorial stats | `heritageData` |
+| 3 | `ThisMonthSection` | "What is Happening Now" events | `thisMonthData` |
+| 4 | `DiscoverSection` | 4-card bento "Discover Your Path" | `discoverBucketData` |
+| 5 | `HowToExplore` | 4-step guide | `howToExploreData` |
+| 6 | `ItinerarySection` | "How to Spend 24 Hours" timeline | `itineraryData` |
+| 7 | `ExperiencesDirectory` | Tag-filterable activity grid | `experiencesData` |
+| 8 | `LocalSecretsSection` | "What the Guidebooks Miss" | `localSecretsData` |
+| 9 | `FeaturedSection variant="bridge"` | Japanese Covered Bridge story | `featuredData` |
+| 10 | `FeaturedSection variant="green"` | Cam Thanh basket boats | `featuredData` |
+| 11 | `FoodSection` | "Savor the Story" dish cards | `foodData` |
+| 12 | `PhotoGallerySection` | Category-filtered gallery | `photoGalleryData` |
+| 13 | `NewsletterSection` | Email capture | `newsletterData` |
+| — | `Footer` | Sitemap columns, socials, popular tags | `footerData` |
 
-`BucketTeaserSection` is one reusable component rendered 5 times with
-different per-bucket teaser data. `Reveal` (a utility wrapper that
-fades children in on scroll via its own `IntersectionObserver`) is
-not a section and isn't listed above.
+`FeaturedSection` is rendered twice with different `variant` values; it looks up the matching entry in `featuredData`.
 
-All sections are pure presentational — none of them fetch. When you wire a section to the DB, drop the import from `src/data/sections/` and replace it with a query result.
+`Reveal` wraps any block and adds `reveal-on-scroll` → `is-visible` when it enters the viewport. It owns one `IntersectionObserver` per instance. Most content sections use it; Hero and Navigation rely on static CSS classes instead.
+
+All sections are presentational; only Navigation, Hero, Itinerary, Experiences, PhotoGallery, and Newsletter hold local UI state. None of them fetch.
+
+`exploreTeaserData`, `eatDrinkTeaserData`, `staysTeaserData`, and `storiesTeaserData` are exported for future per-bucket landing pages but are not rendered on the homepage.
 
 ---
 
 ## 3. Where to Make Common Changes
 
 ### "I want to edit the hero copy"
-→ `src/data/sections/hero.ts` → `heroData` object.
+→ `src/data/sections/hero.ts` → `heroData`.
 
-### "I want to add a new category"
-1. `src/domain/taxonomy.ts` → add an entry to `CATEGORIES` (the single source of truth). `discoverData.categories` in `src/data/sections/discover.ts` and the experiences filter derive from it.
-2. The color theme must be one of `heritage | food | nature | activity` (see [Theming](./README.md#theming)).
-3. If you have a DB-backed category, also add a row in `supabase/migrations/00002_seed_data.sql` (or a new migration).
+### "I want to add a category"
+1. `src/domain/taxonomy.ts` → add an entry to `CATEGORIES` with a `color` from `COLOR_THEMES`.
+2. Discover cards, the experiences filter, nav, hero pills, and footer derive from it automatically.
+3. If it needs a DB row, add a seed row in `supabase/migrations/00002_seed_data.sql` or a new migration.
+
+### "I want to add a tag or change a bucket sub-item"
+→ `src/domain/tags.ts` (`TagId` + `TAGS`) and `src/domain/buckets.ts` (`subItemTagIds`). Buckets reference tag ids; never duplicate the list.
 
 ### "I want to change the color palette"
-→ `src/index.css` — the `@theme { ... }` block. Tailwind v4 reads these directly; no JS config needed.
+→ `src/index.css` (`@theme` block). Per-category accent classes live in `src/domain/tokens.ts` (`TOKENS_BY_THEME`) — update both when a color changes.
 
 ### "I want to change the fonts"
-→ `index.html` (the Google Fonts `<link>` tags) and `src/index.css` (`font-family` references in component classes).
+→ `index.html` (Google Fonts links) and the `--font-*` tokens in `src/index.css`. Google Fonts v2 needs tuple syntax for multi-axis families; a bad query returns 400 and silently falls back.
 
 ### "I want to add a new section"
-1. Create `src/components/MyNewSection.tsx`. Default-export a component.
-2. Add the data shape to a new file under `src/data/sections/` (and re-export from `src/data/sections/index.ts`).
-3. Import + render it inside `<main>` in `src/App.tsx`.
+1. Define its data interface in `src/domain/types.ts`.
+2. Create `src/data/sections/mySection.ts` exporting the typed const.
+3. Re-export it from `src/data/sections/index.ts` (and `src/data/mockData.ts` only if a component must keep the legacy path).
+4. Create `src/components/MyNewSection.tsx` (default export) and render it in `src/App.tsx`.
+5. Add a cross-section invariant test under `tests/data/` if the data references taxonomy/bucket ids.
 
-### "I want to read from the database instead of mock data"
-1. Import the relevant Drizzle table from `src/db/schema.ts`.
-2. Use `db` from `src/db/index.ts` to query.
-3. Validate any `content_json` from `place_contents` through `validateContentJson(type, data)` in `src/db/validations.ts` before reading.
-4. Add a Vitest under `tests/db/` for the query.
+### "I want to read from the database instead of the section data"
+1. Import the table from `src/db/schema.ts` and `db` from `src/db/index.ts`.
+2. Run it on the server or through a future API route — a component import breaks the app build.
+3. Validate any `place_contents.content_json` with `validateContentJson(type, data)`.
+4. Add a test under `tests/db/`.
 
 ---
 
 ## 4. The Data Layer in Detail
 
+### `src/domain/` — the single sources of truth
+
+- **`taxonomy.ts`** — `CATEGORIES` (7): `heritage | food | nature | arts | activities | local-life | stays`. Each has `short`, `full`, `icon`, `color`, editorial `count`. `CATEGORY_BY_ID` for id lookups.
+- **`buckets.ts`** — `BUCKETS` (5): `explore | eat-drink | experiences | stays | stories`. Each groups `categoryIds` and lists `subItemTagIds`. A category may appear in more than one bucket; that is intentional.
+- **`tags.ts`** — `TAGS` with a semantic `group`, plus era tags derived from `ERA_VALUES`.
+- **`vocabulary.ts`** — every DB enum as an `as const` array: `COLOR_THEMES`, `ERA_VALUES`, `TAG_TYPES`, `PLACE_CONTENT_TYPES`, `MEDIA_TYPES`, `MEDIA_ASSIGNMENT_ROLES`, `SUBMISSION_TYPES`, `SUBMISSION_STATUSES`, and `SQL_CHECK_LOCATIONS` mapping a constant to the migration that CHECKs it.
+- **`types.ts`** — page-level prop contracts (`HeroData`, `DiscoverData`, `ExperiencesData`, …). These are deliberately different from the Drizzle row shapes in `src/db/types.ts`.
+- **`tokens.ts`** — `TOKENS_BY_THEME` class strings (`swatch`, `tag`, `surface`, `ink`) per `ColorTheme`.
+
 ### `src/db/schema.ts`
 
-Eleven tables. Read it as three groups:
+Eleven tables, four groups.
 
-**Lookup tables (text PKs)**
-- `locations` — destinations (start with `hoian`)
-- `categories` — 7 top-level categories, with a `color_theme` CHECK constraint
-- `tags` — themes, eras, features, neighborhoods; `(type)` CHECK in `('theme', 'era', 'feature', 'neighborhood')` (00006)
+**Lookup (text PKs)**
+- `locations` — destinations (seed: `hoian`)
+- `categories` — 7 top-level categories with a `color_theme` CHECK
+- `tags` — `theme | era | feature | neighborhood` (type CHECK in 00006)
 
-**Content tables (uuid PKs)**
-- `places` — the core entity. Belongs to a `location` and a `category`. Has lat/lng, SEO meta, `published` flag, `sort_order`.
-- `contributors` — locals and travelers who provide quotes, photos, corrections.
-- `placeContents` — typed long-form content blocks (`history | comparison | story | tip | highlight`), stored as `jsonb`. The Zod schema in `validations.ts` matches each `type`.
-- `placeMedia` — photos (past/present), video, audio, document. URLs are split into `url` / `thumbnail_url` / `medium_url` / `large_url` for responsive serving.
+**Content (uuid PKs)**
+- `places` — core entity: location, category, lat/lng, SEO meta, `published`, `sort_order`
+- `contributors` — locals/travelers attributed for quotes, media, corrections
+- `place_contents` — typed long-form blocks (`history | comparison | story | tip | highlight`) in `jsonb`
+- `place_media` — `photo-past | photo-present | video | audio | document`, with `url` / `thumbnail_url` / `medium_url` / `large_url`
 
-**Junction tables**
-- `placeTags` — many-to-many places ↔ tags
-- `placeMediaAssignments` — many-to-many places ↔ media, with a `role` (`hero | gallery`) and `sort_order`
+**Junctions**
+- `place_tags` — many-to-many places ↔ tags
+- `place_media_assignments` — many-to-many places ↔ media with `role` (`hero | gallery`) and `sort_order`
 
 **Community**
-- `localVoices` — quotes tied to a place and (optionally) a contributor. `verified` + `published` flag the editorial gate.
-- `submissions` — user-submitted content. `type = 'new_place'` requires `place_id IS NULL`; `local_voice` and `correction` require it set. Status workflow: `pending → approved | rejected`.
+- `local_voices` — quotes tied to a place and optional contributor; `verified` + `published`
+- `submissions` — user submissions with `pending → approved | rejected`; `new_place` requires `place_id IS NULL`
 
 ### `src/db/validations.ts`
 
-Defines all the enums in two places — the SQL CHECK constraints **and** the Zod enums — and they must stay in sync. If you add a new color theme or content type:
+Zod enums are derived from `src/domain/vocabulary.ts`; each `place_contents.type` has a content schema wired into `contentJsonSchemaByType`. `validateContentJson(type, data)` is the runtime gate. If you add an enum value:
 
-1. Add to the SQL CHECK in `supabase/migrations/00001_initial_schema.sql` (and a new migration if it's a live DB).
-2. Add to the matching `z.enum([...])` in `validations.ts`.
-3. If it's a new `place_contents` type, add a Zod schema and wire it into `contentJsonSchemaByType`.
-
-The `ContentJson` discriminated union in `src/db/types.ts` mirrors this so TypeScript narrows correctly when reading `place_contents.content_json`.
+1. Update the constant in `src/domain/vocabulary.ts`.
+2. Add the matching `z.enum` value and any content schema in `validations.ts`.
+3. Add the SQL CHECK value in a new migration.
+4. `tests/db/vocabulary.test.ts` fails until all three agree.
 
 ### `src/db/index.ts`
 
-A standard Drizzle + `postgres-js` client. It throws if `DATABASE_URL` is missing. There is currently only one consumer path: the tests in `tests/db/`. The frontend does not import it yet (and `tsconfig.app.json` excludes it).
+Drizzle + `postgres-js` client bound to `DATABASE_URL`. It throws at import time when the variable is missing. Only `tests/db/` consumes it today.
 
 ### `src/lib/supabase.ts`
 
-Browser-safe Supabase client. The env var names are `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY` for historical reasons — the project is plain Vite + React, not Next.js. The prefix is preserved to keep the Supabase dashboard config simple. **Rename only if you also rename the keys in `.env.example` and your hosting provider.**
+Browser-safe Supabase client using `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY`. The prefix is historical — this is Vite, not Next.js. Rename only together with `.env.example` and the hosting configuration.
 
 ### `src/lib/utils.ts`
 
-Three things:
-- Re-exports of the enum arrays from `validations.ts` for ergonomic consumption.
-- `slugify(text)` — used in the content authoring flow.
-- `eraDisplayName(era)` — maps the era enum (`1800s | 1900s | colonial | pre-war | present`) to a human label.
+Enum re-exports, `slugify(text)`, `eraDisplayName(era)`.
 
 ---
 
 ## 5. Migrations Cheat-Sheet
 
-| File                                  | Purpose                                                      |
-| ------------------------------------- | ------------------------------------------------------------ |
-| `00001_initial_schema.sql`            | All 11 tables, CHECK constraints, indexes, FKs               |
-| `00002_seed_data.sql`                 | Initial seed (locations, categories, sample places)          |
-| `00003_triggers_and_guards.sql`       | Triggers (e.g. `updated_at` maintenance) and CHECK guards    |
-| `00004_rls_policies.sql`              | Row-Level Security policies                                  |
-| `00005_category_taxonomy_update.sql`  | Refined the category taxonomy                                |
-| `00006_tag_type_update.sql`           | Added `neighborhood` tag type + 6 neighborhood seed tags      |
+| File | Purpose |
+| ---- | ------- |
+| `00001_initial_schema.sql` | All 11 tables, CHECK constraints, indexes, FKs |
+| `00002_seed_data.sql` | Seed locations, categories, sample places/tags |
+| `00003_triggers_and_guards.sql` | `updated_at` maintenance + guards |
+| `00004_rls_policies.sql` | Row-Level Security |
+| `00005_category_taxonomy_update.sql` | Refined category taxonomy / `color_theme` CHECK |
+| `00006_tag_type_update.sql` | `neighborhood` tag type + 6 seed tags |
 
-**Order matters.** Apply them in numeric order, or use `supabase db reset` (local) which replays them from scratch.
+**Order matters.** Apply numerically or run `supabase db reset`.
 
-**To add a new migration:**
+**To add a migration:**
 
 1. Create `supabase/migrations/00007_your_change.sql`.
-2. Apply it: `supabase db reset` (local) or `psql $DATABASE_URL -f …` (remote).
-3. If you changed a table, update `src/db/schema.ts` to match — and consider regenerating types with `drizzle-kit generate` to compare.
+2. Apply it (`supabase db reset` locally or `psql $DATABASE_URL -f …` remotely).
+3. Update `src/db/schema.ts` to match. Optionally compare with `npx drizzle-kit generate` (the generated SQL is a diff, not the source of truth).
 4. Add or update a test in `tests/db/`.
 
 ---
@@ -163,32 +181,23 @@ Three things:
 
 ### First-time setup
 ```bash
-nvm use 20                # or whatever brings Node ≥ 20
+nvm use 20
 npm install
-cp .env.example .env
-# fill in DATABASE_URL, Supabase keys
+cp .env.example .env     # only needed for DB work
 supabase start
 supabase db reset
 npm run dev
 ```
 
-### Run the tests
+### Run tests / lint / build
 ```bash
 npm test
-```
-
-### Lint
-```bash
 npm run lint
-```
-
-### Build a production bundle
-```bash
 npm run build
-npm run preview    # serves dist/ on http://localhost:4173
+npm run preview          # http://localhost:4173
 ```
 
-### Reset the local database to a clean seeded state
+### Reset the local database
 ```bash
 supabase db reset
 ```
@@ -197,17 +206,24 @@ supabase db reset
 
 ## 7. Debugging Tips
 
-- **"Module not found: @/db/..."** — the `@/` alias is set in `tsconfig.backend.json` and `vitest.config.ts` only. Frontend code should use **relative imports** (`../db/schema`) — that's how the existing components do it.
-- **"Cannot find module 'postgres'"** in a Vite build — you imported from `src/db` in a component. `tsconfig.app.json` excludes `src/db` to keep `postgres` and `node:*` out of the browser bundle. Use Supabase (`@supabase/supabase-js`) for browser-side DB access, or run the query on the server.
-- **Tailwind class not applying** — Tailwind v4 picks up classes by scanning the source. Custom tokens go in the `@theme` block in `src/index.css`, not in `tailwind.config.js` (there isn't one).
-- **Color looks wrong** — check the `color_theme` value: it must be `heritage | food | nature | activity`. The Drizzle `check` constraint and the SQL migration agree on the same set.
+- **"Module not found: @/db/..."** — the `@/` alias exists only in `tsconfig.backend.json` and `vitest.config.ts`. Frontend code uses relative imports.
+- **"Cannot find module 'postgres'" in a Vite build** — you imported `src/db` from a component. Use Supabase in the browser or query server-side.
+- **Tailwind class not applying** — Tailwind v4 scans source files; custom tokens belong in the `@theme` block in `src/index.css`. There is no `tailwind.config.js`.
+- **Color looks wrong** — `color_theme` must be `heritage | food | nature | activity`; both the SQL CHECK and the vocabulary module enforce it.
+- **Headlines use a fallback serif** — check the Google Fonts URL in `index.html` returns 200. Multi-axis families need tuple syntax (`9..144,400;9..144,600;…`).
+- **A section is blank after scrolling** — `<Reveal>` reveals once on intersection. Jumping straight to the page bottom can skip an element; check for `is-visible` before suspecting CSS.
 
 ---
 
 ## 8. Glossary
 
-- **Place** — a single heritage site, restaurant, beach, workshop, etc. Has a `category` and a `location`, plus media and content blocks.
-- **Category** — top-level grouping (Heritage, Food, Nature, Arts, Activities, Local Life, Stays). Has a fixed `color_theme` for UI theming.
-- **Era** — one of `1800s | 1900s | colonial | pre-war | present`. Used on `place_contents` (history) and `place_media` (photo-past).
-- **Contributor** — a local or traveler attributed to a quote or media. Can be `null` on `local_voices` (anonymous).
-- **Submission** — a user-submitted correction, local voice, or new place. Goes through a `pending → approved/rejected` workflow.
+- **Section** — a top-level chunk of the homepage. One component, one data file, one page-level type.
+- **Taxonomy / Category** — the 7-element data axis. A place has exactly one category.
+- **Bucket** — the 5-element browse axis (nav journeys). Groups categories and references tag ids.
+- **Tag** — a facet attached to places; four `TagType`s and a semantic `group`.
+- **Vocabulary** — an `as const` enum shared by TypeScript, Zod, and SQL CHECKs.
+- **ColorTheme** — the 4-value visual theme (`heritage | food | nature | activity`); independent of category identity.
+- **Adapter** — a producer of page-level data. Today: the per-section files. Future: a Supabase adapter.
+- **Place** — a single heritage site, restaurant, beach, workshop, etc. in the DB schema.
+- **Era** — `1800s | 1900s | colonial | pre-war | present`; Zod-validated but currently no SQL CHECK (documented gap).
+- **Submission** — user-contributed correction, local voice, or new place, with a moderation workflow.

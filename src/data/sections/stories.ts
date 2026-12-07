@@ -35,7 +35,7 @@ export const storiesTeaserData: BucketTeaserData = {
       title: localSecretsData.title,
       tag: "Local Life",
       imageUrl:
-        "https://images.unsplash.com/photo-1600454309261-3dc9b7594592?w=600&q=80",
+        "https://images.unsplash.com/photo-1528127269322-539801943592?w=600&q=80",
       count: `${localSecretsData.secrets.length} local secrets`,
     },
     {

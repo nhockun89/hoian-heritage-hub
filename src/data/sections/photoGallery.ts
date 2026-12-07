@@ -42,12 +42,12 @@ export const photoGalleryData: PhotoGalleryData = {
       caption: "Green fields of Tra Que",
     },
     {
-      src: "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=800&q=80",
+      src: "https://images.unsplash.com/photo-1770232303925-b6975e83c3fa?w=800&q=80",
       category: "Crafts",
       caption: "Silk weaving in progress",
     },
     {
-      src: "https://images.unsplash.com/photo-1600454309261-3dc9b7594592?w=800&q=80",
+      src: "https://images.unsplash.com/photo-1715925717159-92e29c32ad06?w=800&q=80",
       category: "Food",
       caption: "Banh Mi assembly",
     },
