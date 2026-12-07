@@ -100,14 +100,14 @@ keeps HTTPS. Do not delete `/etc/letsencrypt`.
 ## GitHub Actions handoff
 
 The workflow needs four repository secrets. Only a repository admin can add
-them:
+them. Run the helper as that account:
 
 ```bash
-gh secret set SSH_HOST --body 136.85.2.241
-gh secret set SSH_USER --body hoian
-gh secret set SSH_PRIVATE_KEY < ~/.ssh/hoian_ci_ed25519
-gh secret set SSH_KNOWN_HOSTS < <(ssh-keyscan -t ed25519 136.85.2.241)
+deploy/setup-github-secrets.sh
 ```
+
+It sets `SSH_HOST`, `SSH_USER`, `SSH_PRIVATE_KEY`, and `SSH_KNOWN_HOSTS` for
+`nhockun89/hoian-heritage-hub`.
 
 `hoian` accepts the CI public key (`~/.ssh/hoian_ci_ed25519.pub` on the
 operator machine) and has no sudo. After the secrets exist, a push to
