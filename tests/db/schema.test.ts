@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { getTableConfig } from "drizzle-orm/pg-core";
 import {
   locations,
   categories,
@@ -39,6 +40,11 @@ type ColumnLike = {
   notNull: boolean;
   hasDefault?: boolean;
 };
+
+function indexColumnName(column: unknown): string | undefined {
+  if (typeof column !== "object" || column === null || !("name" in column)) return undefined;
+  return typeof column.name === "string" ? column.name : undefined;
+}
 
 function getColumn(table: object, name: string): ColumnLike {
   const col = (table as Record<string, ColumnLike | undefined>)[name];
@@ -134,6 +140,18 @@ describe("places", () => {
     const p = getColumn(places, "published");
     expect(p.notNull).toBe(true);
     expect(p.hasDefault).toBe(true);
+  });
+
+  it("slug uniqueness is scoped to (location_id, category_id, slug)", () => {
+    const unique = getTableConfig(places).indexes.find(
+      (entry) => entry.config.name === "places_location_category_slug_unique",
+    );
+    expect(unique).toBeDefined();
+    expect(unique?.config.columns.map(indexColumnName)).toEqual([
+      "location_id",
+      "category_id",
+      "slug",
+    ]);
   });
 });
 

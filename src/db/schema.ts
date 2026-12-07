@@ -64,7 +64,7 @@ export const places = pgTable("places", {
   created_at: timestamp("created_at", { withTimezone: true }).notNull().default(sql`now()`),
   updated_at: timestamp("updated_at", { withTimezone: true }).notNull().default(sql`now()`),
 }, (table) => [
-  uniqueIndex("places_location_category_slug_unique").on(table.location_id, table.category_id, table.published),
+  uniqueIndex("places_location_category_slug_unique").on(table.location_id, table.category_id, table.slug),
   index("places_location_category_published").on(table.location_id, table.category_id, table.published),
 ]);
 

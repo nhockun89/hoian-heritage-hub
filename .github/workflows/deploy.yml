@@ -1,0 +1,92 @@
+name: Deploy
+
+on:
+  push:
+    branches:
+      - production
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci --legacy-peer-deps
+      - run: npm test
+      - run: npm run lint
+      - run: npm run build
+      - run: npm run typecheck:server
+      - run: npm run build:api
+
+  deploy:
+    needs: verify
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci --legacy-peer-deps
+      - run: npm run build
+      - run: npm run build:api
+
+      - name: Package release
+        run: |
+          mkdir -p release/dist release/server release/supabase release/deploy
+          cp -r dist/. release/dist/
+          cp server/dist/server.js release/server/
+          cp -r supabase/migrations release/supabase/
+          cp -r deploy/bin release/deploy/
+          cp -r deploy/system release/deploy/
+          printf '%s\n' "$GITHUB_SHA" > release/REVISION
+
+      - name: Configure SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Upload release
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+        run: |
+          # shellcheck disable=SC2029 # expansion is intentional on the runner
+          ssh "$SSH_USER@$SSH_HOST" "mkdir -p /srv/hoian/releases/$GITHUB_SHA"
+          rsync -az --delete release/ "$SSH_USER@$SSH_HOST:/srv/hoian/releases/$GITHUB_SHA/"
+
+      - name: Activate release
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+        run: |
+          # shellcheck disable=SC2029 # expansion is intentional on the runner
+          ssh "$SSH_USER@$SSH_HOST" \
+            "bash /srv/hoian/releases/$GITHUB_SHA/deploy/bin/release.sh $GITHUB_SHA"
+
+      - name: Origin smoke
+        run: |
+          curl -fsS --max-time 10 -H "Host: balebloom.com" http://136.85.2.241/ >/dev/null
+
+      - name: Domain smoke
+        continue-on-error: true
+        run: curl -fsS --max-time 10 https://balebloom.com/ >/dev/null
