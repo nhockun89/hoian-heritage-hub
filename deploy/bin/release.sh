@@ -42,7 +42,8 @@ set +a
 export PATH="${NODE_BIN}:${PATH}"
 export PM2_HOME="/home/hoian/.pm2"
 
-pm2 startOrReload "${ROOT}/deploy/system/ecosystem.config.cjs" --update-env
+pm2 delete hoian-api >/dev/null 2>&1 || true
+pm2 start "${ROOT}/deploy/system/ecosystem.config.cjs" --update-env
 pm2 save >/dev/null
 
 if ! bash "${ROOT}/deploy/bin/smoke.sh"; then
