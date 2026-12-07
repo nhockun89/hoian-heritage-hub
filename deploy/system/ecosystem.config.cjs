@@ -3,7 +3,7 @@ module.exports = {
     {
       name: "hoian-api",
       cwd: "/srv/hoian/current/server",
-      script: "server.js",
+      script: "server.cjs",
       interpreter: "node",
       node_args: [],
       env: {

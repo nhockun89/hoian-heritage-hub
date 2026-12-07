@@ -48,7 +48,7 @@ jobs:
         run: |
           mkdir -p release/dist release/server release/supabase release/deploy
           cp -r dist/. release/dist/
-          cp server/dist/server.js release/server/
+          cp server/dist/server.cjs release/server/
           cp -r supabase/migrations release/supabase/
           cp -r deploy/bin release/deploy/
           cp -r deploy/system release/deploy/
