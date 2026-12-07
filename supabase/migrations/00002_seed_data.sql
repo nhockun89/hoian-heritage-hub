@@ -35,8 +35,8 @@ INSERT INTO categories (id, name, slug, icon, color_theme, description, sort_ord
 -- ============================================================================
 
 INSERT INTO tags (id, name, slug, type) VALUES
-('unesco', 'unesco', 'theme'),
-('colonial', 'colonial', 'era'),
-('japanese', 'japanese', 'theme'),
-('chinese', 'chinese', 'theme'),
-('family-owned', 'family-owned', 'feature');
+('unesco', 'UNESCO World Heritage', 'unesco', 'theme'),
+('colonial', 'French Colonial', 'colonial', 'era'),
+('japanese', 'Japanese Influence', 'japanese', 'theme'),
+('chinese', 'Chinese Heritage', 'chinese', 'theme'),
+('family-owned', 'Family-Owned', 'family-owned', 'feature');
