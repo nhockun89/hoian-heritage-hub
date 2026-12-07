@@ -95,19 +95,19 @@ keeps HTTPS. Do not delete `/etc/letsencrypt`.
   permission denied.
 - PM2 `hoian-api` online, `pm2-hoian` systemd unit enabled.
 - Nightly backup cron installed; pre-release dumps present.
-- Release `90bee1ee1b` (first fully successful `release.sh` run).
+- Releases: first manual success `90bee1ee1b`; first GitHub Actions deploy
+  `0ec72051f7`; current `4d487b09d7` (docs/CI preflight).
 
-## GitHub Actions handoff
+## GitHub Actions secrets
 
-The workflow needs four repository secrets. Only a repository admin can add
-them. Run the helper as that account:
+Installed and verified on 2026-12-07. The workflow uses repository-level
+secrets, not environment-scoped ones (creating an environment returned 403 for
+a non-admin token; setting repository secrets worked). Reinstall or rotate
+them with:
 
 ```bash
 deploy/setup-github-secrets.sh
 ```
-
-It sets `SSH_HOST`, `SSH_USER`, `SSH_PRIVATE_KEY`, and `SSH_KNOWN_HOSTS` for
-`nhockun89/hoian-heritage-hub`.
 
 `hoian` accepts the CI public key (`~/.ssh/hoian_ci_ed25519.pub` on the
 operator machine) and has no sudo. After the secrets exist, a push to
