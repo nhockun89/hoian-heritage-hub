@@ -85,7 +85,7 @@ jobs:
 
       - name: Origin smoke
         run: |
-          curl -fsS --max-time 10 -H "Host: balebloom.com" http://136.85.2.241/ >/dev/null
+          curl -fsS --max-time 10 --resolve balebloom.com:443:136.85.2.241 https://balebloom.com/ >/dev/null
 
       - name: Domain smoke
         continue-on-error: true

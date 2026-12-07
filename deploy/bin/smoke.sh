@@ -16,5 +16,5 @@ if [[ "${health_ok}" -ne 1 ]]; then
   exit 1
 fi
 
-curl -fsS --max-time 5 -H 'Host: balebloom.com' http://127.0.0.1/ | grep -q '<div id="root">'
+curl -fsS --max-time 5 --resolve balebloom.com:443:127.0.0.1 https://balebloom.com/ | grep -q '<div id="root">'
 echo "smoke ok"

@@ -65,14 +65,52 @@ pg_restore --clean --if-exists -d "$DATABASE_URL" /srv/hoian/backups/<file>.dump
 
 ## TLS
 
-The zone currently resolves to Cloudflare. Settle one path first:
+Verified 2026-12-07: the zone is Cloudflare-proxied, but port 80 forwards to
+the origin, so `certbot --nginx` succeeded over HTTP-01:
 
-- **DNS-only:** set both records to grey cloud, wait for `dig +short
-  balebloom.com` to return `136.85.2.241`, then:
-  `sudo certbot --nginx -d balebloom.com -d www.balebloom.com --redirect`
-- **Proxied:** install a Cloudflare Origin Certificate in nginx and set SSL/TLS
-  to Full (strict). Do not use certbot HTTP-01 through a proxy that redirects
-  port 80.
+```bash
+sudo certbot --nginx --non-interactive --agree-tos --no-eff-email \
+  -m admin@balebloom.com --redirect \
+  -d balebloom.com -d www.balebloom.com
+```
+
+Result: Let's Encrypt cert for both names, HTTP → HTTPS redirect, renewal
+timer active. Cloudflare can stay proxied; its SSL mode must be **Full** or
+**Full (strict)** so it accepts the origin certificate.
+
+**Trap:** re-running `provision.sh` rewrites the nginx site with the HTTP-only
+bootstrap. Run certbot again after any re-provision. Do not delete
+`/etc/letsencrypt`.
+
+## Verified live state (2026-12-07)
+
+- `https://balebloom.com` serves the Vite build through nginx.
+- `/api/health` → `{"status":"ok","db":"up"}`.
+- `/api/categories` → 7 rows; `/api/tags` → 11; `/api/places` → 0 (schema and
+  seed only, no published places yet).
+- PostgreSQL 18 on loopback; migrations applied once; `00004` skipped.
+- Negative checks as `hoian_app`: `CREATE TABLE` → permission denied;
+  `INSERT INTO places` → permission denied; `SELECT FROM submissions` →
+  permission denied.
+- PM2 `hoian-api` online, `pm2-hoian` systemd unit enabled.
+- Nightly backup cron installed; pre-release dumps present.
+- Release `90bee1ee1b` (first fully successful `release.sh` run).
+
+## GitHub Actions handoff
+
+The workflow needs four repository secrets. Only a repository admin can add
+them:
+
+```bash
+gh secret set SSH_HOST --body 136.85.2.241
+gh secret set SSH_USER --body hoian
+gh secret set SSH_PRIVATE_KEY < ~/.ssh/hoian_ci_ed25519
+gh secret set SSH_KNOWN_HOSTS < <(ssh-keyscan -t ed25519 136.85.2.241)
+```
+
+`hoian` accepts the CI public key (`~/.ssh/hoian_ci_ed25519.pub` on the
+operator machine) and has no sudo. After the secrets exist, a push to
+`production` runs the deploy workflow unaided.
 
 ## Checks
 
