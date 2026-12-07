@@ -139,6 +139,12 @@ No listen address other than loopback.
    - Apply in a transaction (`psql -v ON_ERROR_STOP=1 -1 -f`), then record.
 3. Never replay seeds: they live in `00002`/`00006` and are recorded once.
 
+**Known drift to fix before applying migrations:** `src/db/schema.ts` declares
+`places_location_category_slug_unique` on `(location_id, category_id, published)`,
+but `00001_initial_schema.sql` defines it on `(location_id, category_id, slug)`.
+Correct the Drizzle index in Phase 2 and add a schema test that pins the three
+columns. The SQL file remains the source of truth.
+
 Post-apply grants (idempotent):
 
 ```sql
@@ -170,7 +176,11 @@ fails; `SELECT` from `submissions` fails until granted.
 | `GET /api/categories` | category rows ordered by `sort_order` |
 | `GET /api/tags` | tag rows |
 | `GET /api/places` | published places, newest first, `limit` capped at 100 |
-| `GET /api/places/:slug` | one published place with contents and media, or 404 |
+| `GET /api/places/:locationId/:categoryId/:slug` | one published place with contents and media, or 404 |
+
+`places.slug` is unique only within `(location_id, category_id)`
+(`places_location_category_slug_unique` in `00001`). A slug-only detail route
+would be ambiguous, so the route carries the full key.
 
 Rules:
 
@@ -298,6 +308,7 @@ be backward-compatible for one release, or restore the pre-release dump.
 
 - Install/configure PostgreSQL; create roles; apply migrations 00001–00003,
   00005, 00006 (skip 00004); seed present.
+- Fix the `places` unique-index drift in `src/db/schema.ts` and pin it with a test.
 - Grant set applied; negative permission tests pass.
 - Nightly + pre-release backups working.
 - API routes above deploy under PM2; `/api/health` reports `db: up`.
