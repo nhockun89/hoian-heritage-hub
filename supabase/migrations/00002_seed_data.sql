@@ -6,7 +6,7 @@
 -- ============================================================================
 
 INSERT INTO locations (id, name, slug, region, country, description, published) VALUES
-('hoi-an', 'hoi-an', 'Quang Nam Province', 'Vietnam',
+('hoi-an', 'Hoi An', 'hoi-an', 'Quang Nam Province', 'Vietnam',
  'A living museum where ancient yellow walls house modern dreams, and the Thu Bon River carries stories across centuries.',
  true);
 
