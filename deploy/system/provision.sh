@@ -123,5 +123,9 @@ echo "PM2 startup unit installed for ${APP_USER}"
 
 log "Provision complete"
 echo "App root: ${APP_ROOT}"
-echo "Domain:   ${DOMAIN} (HTTP only; run certbot after DNS is settled)"
+if [[ "${NGINX_TEMPLATE}" == "balebloom-tls.conf" ]]; then
+  echo "Domain:   ${DOMAIN} (HTTPS active; certbot manages renewal)"
+else
+  echo "Domain:   ${DOMAIN} (HTTP only; run certbot after DNS is settled)"
+fi
 echo "Next: add the CI public key to /home/${APP_USER}/.ssh/authorized_keys"
