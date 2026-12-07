@@ -34,3 +34,6 @@ next-env.d.ts
 
 # local agent tooling
 .superpowers/
+
+# built API bundle
+/server/dist

@@ -23,6 +23,7 @@ Built with **React 19, TypeScript, Vite 8, Tailwind CSS v4, Supabase, and Drizzl
 - [Theming](#theming)
 - [Content Authoring](#content-authoring)
 - [Code Conventions](#code-conventions)
+- [Deployment](#deployment)
 - [Documentation](#documentation)
 - [Roadmap](#roadmap)
 - [Troubleshooting](#troubleshooting)
@@ -352,6 +353,22 @@ Fonts load from Google Fonts in `index.html`. Use the v2 API tuple syntax for mu
 - **Single sources of truth:** categories → `taxonomy.ts`, buckets → `buckets.ts`, tags → `tags.ts`, DB enums → `vocabulary.ts`, colors → `tokens.ts` + `index.css`. Never inline a second copy.
 - **No comments** unless they explain non-obvious intent. Several existing files carry design rationale in headers; keep them accurate when changing behavior.
 - **Lint and tests must pass** before a PR.
+
+---
+
+## Deployment
+
+Production runs on a Google Compute VM (Ubuntu 26.04) at **https://balebloom.com**.
+
+- **nginx** serves `dist/` and proxies `/api/` to the Fastify process on `127.0.0.1:3005`.
+- **PM2** keeps the API online (`hoian-api`, boot unit `pm2-hoian`).
+- **PostgreSQL** runs on the VM; `hoian_migrator` owns DDL and `hoian_app` has read grants only. The RLS migration (`00004`) is deliberately not applied.
+- **Releases** live in `/srv/hoian/releases/<sha>` with a `current` symlink, a pre-deploy `pg_dump`, migration checksums, and rollback to the previous release.
+- **GitHub Actions** (`.github/workflows/deploy.yml`) verifies, bundles, rsyncs, and activates a release on every push to `production`.
+
+Local build of the API bundle: `npm run build:api` → `server/dist/server.cjs`.
+
+Full runbook: [deploy/system/README.md](./deploy/system/README.md). Design: `docs/superpowers/specs/2026-12-07-vm-deploy-design.md`.
 
 ---
 
