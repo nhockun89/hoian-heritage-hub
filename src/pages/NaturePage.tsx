@@ -1,3 +1,5 @@
+import { contactMailto } from '../lib/contact';
+
 const ecoEscapes = [
   {
     title: 'Cam Thanh Coconut Village',
@@ -142,9 +144,9 @@ export default function NaturePage() {
           <p className="font-body text-on-surface-variant mb-8 leading-relaxed">
             Book a guided eco-tour with local experts who know every hidden path, secret lagoon, and the best time to see fireflies dance along the riverbanks.
           </p>
-          <button className="bg-secondary text-on-secondary px-8 py-4 rounded-lg font-label text-label uppercase tracking-widest hover:translate-y-[-4px] transition-all duration-300 shadow-lg btn-hover">
+          <a href={contactMailto('Book an eco-tour')} className="bg-secondary text-on-secondary px-8 py-4 rounded-lg font-label text-label uppercase tracking-widest hover:translate-y-[-4px] transition-all duration-300 shadow-lg btn-hover">
             Book an Eco-Tour
-          </button>
+          </a>
         </div>
       </section>
     </div>

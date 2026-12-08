@@ -1,3 +1,5 @@
+import { contactMailto } from '../lib/contact';
+
 const craftVillages = [
   {
     name: 'Kim Bong Carpentry',
@@ -145,9 +147,9 @@ export default function ArtsPage() {
             <p className="font-body text-on-primary-container/80 mb-8 leading-relaxed">
               Spend a day learning from master craftsmen. Take home not just a souvenir, but a skill that connects you to 500 years of heritage.
             </p>
-            <button className="bg-on-primary-container text-primary-container px-8 py-4 rounded-lg font-label text-label uppercase tracking-widest hover:translate-y-[-4px] transition-all duration-300 shadow-lg btn-hover">
+            <a href={contactMailto('Book a workshop')} className="bg-on-primary-container text-primary-container px-8 py-4 rounded-lg font-label text-label uppercase tracking-widest hover:translate-y-[-4px] transition-all duration-300 shadow-lg btn-hover">
               Book a Workshop
-            </button>
+            </a>
           </div>
         </div>
       </section>
