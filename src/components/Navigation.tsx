@@ -1,9 +1,11 @@
 import { useState, useEffect } from 'react';
-import { BUCKETS } from '../domain/buckets';
-import { findTagById } from '../domain/tags';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 export default function Navigation() {
   const [scrolled, setScrolled] = useState(false);
+  const [query, setQuery] = useState('');
+  const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -13,74 +15,68 @@ export default function Navigation() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navItems = BUCKETS.map((bucket) => ({
-    id: bucket.id,
-    label: bucket.short,
-    icon: bucket.icon,
-    subItems: bucket.subItemTagIds.map((id) => findTagById(id)?.name ?? id),
-  }));
+  const navLinks = [
+    { label: 'Heritage', path: '/heritage' },
+    { label: 'Food', path: '/food' },
+    { label: 'Nature', path: '/nature' },
+    { label: 'Arts', path: '/arts' },
+    { label: 'Activities', path: '/activities' },
+    { label: 'Local Life', path: '/local-life' },
+    { label: 'Stays', path: '/stays' },
+  ];
 
   return (
     <header
-      className={`fixed top-0 left-0 w-full z-50 px-8 flex justify-between items-center transition-all duration-300 ${
+      className={`fixed top-0 left-0 w-full z-50 px-6 xl:px-8 flex justify-between items-center transition-all duration-300 ${
         scrolled
           ? 'bg-white/95 backdrop-blur-md py-4 shadow-sm'
           : 'bg-[#faf9f5]/95 backdrop-blur-md py-6 shadow-sm'
       }`}
     >
-      <div className="flex items-center gap-2 group cursor-pointer">
-        <span className="font-headline text-3xl font-bold text-[#815000] transition-colors group-hover:text-[#5a3a00]">
+      <Link to="/" className="flex items-center gap-2 group cursor-pointer">
+        <span className="font-headline text-2xl xl:text-3xl font-bold text-[#815000] transition-colors group-hover:text-[#5a3a00]">
           Hoi An Heritage
         </span>
-      </div>
+      </Link>
 
-      <nav className="hidden md:flex items-center gap-10">
-        {navItems.map((item) => (
-          <div key={item.id} className="relative group">
-            <a
-              href="#"
-              title={item.label}
-              onClick={(e) => e.preventDefault()}
-              className="flex items-center gap-1 font-medium transition-all py-1 text-lg text-gray-600 hover:text-[#815000]"
-            >
-              {item.label}
-              <span className="material-symbols-outlined text-base">arrow_drop_down</span>
-            </a>
-            <div className="absolute top-full left-0 pt-3 opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200 z-50">
-              <div className="bg-white rounded-2xl shadow-xl p-4 min-w-[200px]">
-                {item.subItems.map((name) => (
-                  <a
-                    key={name}
-                    href="#"
-                    onClick={(e) => e.preventDefault()}
-                    className="block px-3 py-2 text-sm text-gray-600 hover:text-[#815000] hover:bg-[#faf9f5] rounded-lg"
-                  >
-                    {name}
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
+      <nav className="hidden md:flex items-center gap-4 lg:gap-6 xl:gap-10">
+        {navLinks.map((link) => (
+          <Link
+            key={link.label}
+            to={link.path}
+            className={`font-medium transition-all py-1 text-sm lg:text-base xl:text-lg ${
+              location.pathname === link.path
+                ? 'text-[#815000] border-b-2 border-[#815000]'
+                : 'text-gray-600 hover:text-[#815000]'
+            }`}
+          >
+            {link.label}
+          </Link>
         ))}
       </nav>
 
       <div className="flex items-center gap-4">
         <div className="hidden lg:flex items-center bg-gray-100 rounded-full px-4 py-2 focus-within:ring-2 focus-within:ring-[#815000]/20 transition-all">
-          <span className="material-symbols-outlined text-gray-400 text-sm mr-2">
-            search
-          </span>
+          <span className="material-symbols-outlined text-gray-400 text-sm mr-2">search</span>
           <input
             className="bg-transparent border-none focus:ring-0 text-sm w-28 placeholder:text-gray-400 outline-none"
-            placeholder="Search experien..."
+            placeholder="Search food..."
             type="text"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && query.trim()) {
+                navigate(`/food?q=${encodeURIComponent(query.trim())}`);
+              }
+            }}
           />
         </div>
-        <button className="material-symbols-outlined text-[#815000] hover:text-[#5a3a00] transition-colors text-xl">
-          person
-        </button>
-        <button className="bg-[#815000] text-white px-6 py-3 rounded-sm text-base font-semibold hover:bg-[#5a3a00] transition-all duration-300">
+        <Link
+          to="/activities"
+          className="bg-[#815000] text-white px-5 py-3 rounded-sm text-sm xl:text-base font-semibold hover:bg-[#5a3a00] transition-all duration-300"
+        >
           Plan a Trip
-        </button>
+        </Link>
       </div>
     </header>
   );

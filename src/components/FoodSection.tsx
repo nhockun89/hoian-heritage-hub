@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { foodData } from '../data/mockData';
 import { Reveal } from './Reveal';
 
@@ -63,10 +64,10 @@ export default function FoodSection() {
               <p className="text-xs text-secondary mb-3">
                 {item.location}
               </p>
-              <span className="inline-flex items-center gap-1 text-tertiary text-sm font-medium opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300">
+              <Link to="/food" className="inline-flex items-center gap-1 text-tertiary text-sm font-medium opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300">
                 {item.cta}
                 <span className="material-symbols-outlined text-sm">arrow_forward</span>
-              </span>
+              </Link>
             </Reveal>
           ))}
         </div>
