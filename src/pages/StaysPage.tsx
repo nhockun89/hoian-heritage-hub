@@ -1,3 +1,5 @@
+import { contactMailto } from '../lib/contact';
+
 const curatedStays = [
   {
     name: 'The River House',
@@ -102,9 +104,9 @@ export default function StaysPage() {
                   <p className="font-body text-sm text-on-surface-variant mb-4 leading-relaxed">
                     {stay.description}
                   </p>
-                  <button className="w-full bg-primary-container text-on-primary-container py-3 rounded-lg font-label text-label uppercase tracking-widest hover:translate-y-[-2px] transition-all duration-300 btn-hover">
+                  <a href={contactMailto(`Check availability: ${stay.name}`)} className="block w-full text-center bg-primary-container text-on-primary-container py-3 rounded-lg font-label text-label uppercase tracking-widest hover:translate-y-[-2px] transition-all duration-300 btn-hover">
                     Check Availability
-                  </button>
+                  </a>
                 </div>
               </div>
             ))}
@@ -157,9 +159,9 @@ export default function StaysPage() {
               Every property in our collection is personally visited and verified. We negotiate exclusive rates for our community and provide 24/7 local support during your stay.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <button className="bg-on-tertiary-container text-tertiary-container px-8 py-4 rounded-lg font-label text-label uppercase tracking-widest hover:translate-y-[-4px] transition-all duration-300 shadow-lg btn-hover">
-                Browse All Stays
-              </button>
+              <a href={contactMailto('Request the full stay list')} className="bg-on-tertiary-container text-tertiary-container px-8 py-4 rounded-lg font-label text-label uppercase tracking-widest hover:translate-y-[-4px] transition-all duration-300 shadow-lg btn-hover">
+                Ask About All Stays
+              </a>
             </div>
           </div>
         </div>

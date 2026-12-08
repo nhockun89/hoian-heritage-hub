@@ -1,3 +1,5 @@
+import { contactMailto } from '../lib/contact';
+
 const heritageSites = [
   {
     name: 'Japanese Covered Bridge',
@@ -158,9 +160,9 @@ export default function HeritagePage() {
             <p className="font-body text-on-primary-container/80 mb-8 leading-relaxed">
               Join a guided heritage walk with local historians who know every carving, every secret doorway, and every story these ancient walls hold. Walks depart daily at 8 AM and 4 PM.
             </p>
-            <button className="bg-on-primary-container text-primary-container px-8 py-4 rounded-lg font-label text-label uppercase tracking-widest hover:translate-y-[-4px] transition-all duration-300 shadow-lg btn-hover">
+            <a href={contactMailto('Book a heritage walk')} className="bg-on-primary-container text-primary-container px-8 py-4 rounded-lg font-label text-label uppercase tracking-widest hover:translate-y-[-4px] transition-all duration-300 shadow-lg btn-hover">
               Book a Heritage Walk
-            </button>
+            </a>
           </div>
         </div>
       </section>

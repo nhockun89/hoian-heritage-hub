@@ -1,3 +1,5 @@
+import { contactMailto } from '../lib/contact';
+
 const experiences = [
   {
     title: 'My Son Sanctuary Morning Ritual',
@@ -105,9 +107,9 @@ export default function ActivitiesPage() {
                       {exp.group}
                     </span>
                   </div>
-                  <button className="w-fit bg-primary-container text-on-primary-container px-6 py-3 rounded-lg font-label text-label uppercase tracking-widest hover:translate-y-[-2px] transition-all duration-300 btn-hover">
+                  <a href={contactMailto(`Book experience: ${exp.title}`)} className="w-fit bg-primary-container text-on-primary-container px-6 py-3 rounded-lg font-label text-label uppercase tracking-widest hover:translate-y-[-2px] transition-all duration-300 btn-hover">
                     Book Experience
-                  </button>
+                  </a>
                 </div>
               </div>
             ))}
@@ -155,9 +157,9 @@ export default function ActivitiesPage() {
           <p className="font-body text-on-surface-variant max-w-xl mx-auto mb-8 leading-relaxed">
             Mix and match experiences to create your own itinerary. Our local guides will help you discover the hidden rhythms most travelers never see.
           </p>
-          <button className="bg-primary text-on-primary px-8 py-4 rounded-lg font-label text-label uppercase tracking-widest hover:translate-y-[-4px] transition-all duration-300 shadow-lg btn-hover">
+          <a href={contactMailto('Build my itinerary')} className="bg-primary text-on-primary px-8 py-4 rounded-lg font-label text-label uppercase tracking-widest hover:translate-y-[-4px] transition-all duration-300 shadow-lg btn-hover">
             Build Your Itinerary
-          </button>
+          </a>
         </div>
       </section>
     </div>

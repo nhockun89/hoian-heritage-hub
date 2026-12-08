@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { newsletterData } from '../data/mockData';
+import { contactMailto } from '../lib/contact';
 import { Reveal } from './Reveal';
 
 export default function NewsletterSection() {
@@ -27,7 +28,14 @@ export default function NewsletterSection() {
             </p>
             <form
               className="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto"
-              onSubmit={(e) => e.preventDefault()}
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (!email.trim()) return;
+                window.location.href = contactMailto(
+                  'Newsletter subscription',
+                  `Please subscribe ${email.trim()} to the newsletter.`,
+                );
+              }}
             >
               <input
                 className="flex-1 px-8 py-4 rounded-full bg-white/10 border border-white/20 text-white placeholder:text-white/40 focus:ring-2 focus:ring-primary-fixed outline-none transition-all"
