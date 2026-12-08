@@ -1,4 +1,6 @@
+import { Link } from "react-router-dom";
 import { discoverBucketData } from "../data/sections";
+import { BUCKET_ROUTES } from "../lib/routes";
 import { Reveal } from "./Reveal";
 
 const spanClasses = [
@@ -35,14 +37,12 @@ export default function DiscoverSection() {
               delay={index * 100}
               className={`group relative h-full min-h-[320px] rounded-[16px] overflow-hidden hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 ${spanClasses[index]}`}
             >
-              <a
-                href="#"
-                onClick={(e) => e.preventDefault()}
+              <Link
+                to={BUCKET_ROUTES[card.bucketId]}
                 className="absolute inset-0 z-10"
                 aria-label={`${card.title}: ${card.cta}`}
-                tabIndex={0}
               >
-              </a>
+              </Link>
               <img
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                 src={card.imageUrl}

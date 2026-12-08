@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { featuredData } from '../data/mockData';
 import { Reveal } from './Reveal';
 
@@ -24,14 +25,14 @@ export default function FeaturedSection({ variant }: FeaturedProps) {
               <p className="text-lg text-on-surface-variant mb-8 leading-relaxed font-body">
                 {data.description}
               </p>
-              <button className="group flex items-center gap-4 text-secondary font-bold text-lg hover:text-on-secondary-container transition-colors">
+              <Link to="/nature" className="group flex items-center gap-4 text-secondary font-bold text-lg hover:text-on-secondary-container transition-colors">
                 <span className="border-b-2 border-transparent group-hover:border-secondary transition-all">
                   {data.cta}
                 </span>
                 <div className="w-12 h-12 rounded-full border-2 border-secondary flex items-center justify-center group-hover:bg-secondary group-hover:text-white transition-all transform group-hover:translate-x-1">
                   <span className="material-symbols-outlined">arrow_forward</span>
                 </div>
-              </button>
+              </Link>
             </Reveal>
             <div className="lg:col-span-7 grid grid-cols-2 gap-4">
               {data.images?.map((img, index) => (

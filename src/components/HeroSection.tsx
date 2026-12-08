@@ -1,9 +1,20 @@
 import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { heroData } from '../data/mockData';
+import { BUCKETS } from '../domain/buckets';
+import { BUCKET_ROUTES } from '../lib/routes';
 
 export default function HeroSection() {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState('All');
+  const navigate = useNavigate();
+
+  const goToCategory = () => {
+    const bucket = BUCKETS.find((b) => b.short === activeCategory);
+    const path = bucket ? BUCKET_ROUTES[bucket.id] : '/activities';
+    const query = searchQuery.trim();
+    navigate(query ? `${path}?q=${encodeURIComponent(query)}` : path);
+  };
 
   return (
     <section className="relative min-h-[65vh] w-full flex items-center justify-center pb-16 overflow-hidden mt-16">
@@ -53,7 +64,10 @@ export default function HeroSection() {
                 placeholder="Search experiences, restaurants, heritage sites..."
                 className="flex-1 bg-transparent text-white placeholder:text-white/50 outline-none text-base"
               />
-              <button className="bg-[#f4d03f] text-[#221b00] px-6 py-2 rounded-full font-bold hover:bg-[#e7c433] transition-all btn-hover">
+              <button
+                onClick={goToCategory}
+                className="bg-[#f4d03f] text-[#221b00] px-6 py-2 rounded-full font-bold hover:bg-[#e7c433] transition-all btn-hover"
+              >
                 Search
               </button>
             </div>
@@ -61,12 +75,12 @@ export default function HeroSection() {
         </div>
 
         <div className="flex flex-wrap justify-center gap-4 reveal-on-scroll hero-stagger-3 is-visible">
-          <button onClick={(e) => e.preventDefault()} className="bg-[#f4d03f] text-[#221b00] px-6 py-3 rounded-lg font-bold text-base hover:bg-[#e7c433] transition-all duration-300 btn-hover shadow-lg">
+          <Link to="/heritage" className="bg-[#f4d03f] text-[#221b00] px-6 py-3 rounded-lg font-bold text-base hover:bg-[#e7c433] transition-all duration-300 btn-hover shadow-lg">
             {heroData.ctaPrimary}
-          </button>
-          <button onClick={(e) => e.preventDefault()} className="bg-[#76d7c4] text-[#00201b] px-6 py-3 rounded-lg font-bold text-base hover:bg-[#93f4e0] transition-all duration-300 btn-hover shadow-lg">
+          </Link>
+          <Link to="/activities" className="bg-[#76d7c4] text-[#00201b] px-6 py-3 rounded-lg font-bold text-base hover:bg-[#93f4e0] transition-all duration-300 btn-hover shadow-lg">
             {heroData.ctaSecondary}
-          </button>
+          </Link>
         </div>
       </div>
     </section>
