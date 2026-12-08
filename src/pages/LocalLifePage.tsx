@@ -1,3 +1,5 @@
+import { contactMailto } from '../lib/contact';
+
 const alleywaySecrets = [
   {
     title: 'The Tailor Alley',
@@ -150,12 +152,12 @@ export default function LocalLifePage() {
             Every interaction with a local craftsperson, every meal at a family restaurant, every night in a heritage homestay directly supports the community that keeps Hoi An alive. Choose local. Choose heritage.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <button className="bg-primary-container text-on-primary-container px-8 py-4 rounded-lg font-label text-label uppercase tracking-widest hover:translate-y-[-4px] transition-all duration-300 shadow-lg btn-hover">
+            <a href={contactMailto('Find a local guide')} className="bg-primary-container text-on-primary-container px-8 py-4 rounded-lg font-label text-label uppercase tracking-widest hover:translate-y-[-4px] transition-all duration-300 shadow-lg btn-hover">
               Find Local Guides
-            </button>
-            <button className="border-2 border-primary text-primary px-8 py-4 rounded-lg font-label text-label uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-all duration-300">
+            </a>
+            <a href={contactMailto('Community fund')} className="border-2 border-primary text-primary px-8 py-4 rounded-lg font-label text-label uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-all duration-300">
               Community Fund
-            </button>
+            </a>
           </div>
         </div>
       </section>

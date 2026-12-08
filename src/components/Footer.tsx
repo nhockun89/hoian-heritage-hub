@@ -12,22 +12,9 @@ export default function Footer() {
             <span className="font-headline text-2xl text-tertiary block mb-3">
               {footerData.brand}
             </span>
-            <p className="text-sm text-on-surface-variant mb-6 max-w-xs leading-relaxed">
+            <p className="text-sm text-on-surface-variant mb-8 max-w-xs leading-relaxed">
               {footerData.tagline}
             </p>
-
-            <div className="flex flex-wrap gap-4 mb-8">
-              {footerData.socials.map((social) => (
-                <a
-                  key={social.name}
-                  href={social.href}
-                  onClick={(e) => e.preventDefault()}
-                  className="text-sm text-on-surface-variant hover:text-tertiary transition-colors"
-                >
-                  {social.name}
-                </a>
-              ))}
-            </div>
 
             <div>
               <h5 className="font-label uppercase tracking-widest text-on-surface-variant mb-3 text-xs font-bold">
