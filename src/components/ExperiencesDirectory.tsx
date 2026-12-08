@@ -1,7 +1,9 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { experiencesData } from "../data/sections";
 import type { TagId } from "../domain/tags";
 import { CATEGORY_BY_ID } from "../domain/taxonomy";
+import { CATEGORY_ROUTES } from "../lib/routes";
 import { Reveal } from "./Reveal";
 
 /**
@@ -96,20 +98,20 @@ export default function ExperiencesDirectory() {
                   {item.howTo}
                 </p>
 
-                <button
-                  className="w-full bg-secondary/10 text-secondary px-4 py-2.5 rounded-lg text-sm font-bold hover:bg-secondary hover:text-white transition-all btn-hover"
+                <Link
+                  to={CATEGORY_ROUTES[item.categoryId]}
+                  className="block w-full text-center bg-secondary/10 text-secondary px-4 py-2.5 rounded-lg text-sm font-bold hover:bg-secondary hover:text-white transition-all btn-hover"
                   aria-label={`View activity: ${item.title}`}
-                  onClick={(e) => e.preventDefault()}
                 >
                   View activity
-                </button>
+                </Link>
               </div>
             </Reveal>
           ))}
         </div>
 
         <Reveal className="text-center mt-12">
-          <button className="group inline-flex items-center gap-2 text-secondary font-bold text-lg hover:text-on-secondary-container transition-colors">
+          <Link to="/activities" className="group inline-flex items-center gap-2 text-secondary font-bold text-lg hover:text-on-secondary-container transition-colors">
             <span className="border-b-2 border-transparent group-hover:border-secondary transition-all">
               View All Experiences
             </span>
@@ -119,7 +121,7 @@ export default function ExperiencesDirectory() {
             >
               arrow_forward
             </span>
-          </button>
+          </Link>
         </Reveal>
       </div>
     </section>

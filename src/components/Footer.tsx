@@ -1,4 +1,6 @@
+import { Link } from 'react-router-dom';
 import { footerData } from '../data/mockData';
+import { routeForText } from '../lib/routes';
 
 export default function Footer() {
   return (
@@ -33,14 +35,13 @@ export default function Footer() {
               </h5>
               <div className="flex flex-wrap gap-2">
                 {footerData.popularTags.map((tag) => (
-                  <a
+                  <Link
                     key={tag}
-                    href="#"
-                    onClick={(e) => e.preventDefault()}
+                    to={routeForText(tag)}
                     className="px-3 py-1 rounded-full text-xs border border-outline/30 text-on-surface-variant hover:text-tertiary hover:border-tertiary transition-all"
                   >
                     {tag}
-                  </a>
+                  </Link>
                 ))}
               </div>
             </div>
@@ -56,13 +57,12 @@ export default function Footer() {
                 <ul className="space-y-3">
                   {bucket.links.map((link) => (
                     <li key={link}>
-                      <a
-                        href="#"
-                        onClick={(e) => e.preventDefault()}
+                      <Link
+                        to={routeForText(link)}
                         className="text-sm text-on-surface hover:text-tertiary transition-colors"
                       >
                         {link}
-                      </a>
+                      </Link>
                     </li>
                   ))}
                 </ul>
@@ -80,13 +80,12 @@ export default function Footer() {
                 <ul className="space-y-3">
                   {bucket.links.map((link) => (
                     <li key={link}>
-                      <a
-                        href="#"
-                        onClick={(e) => e.preventDefault()}
+                      <Link
+                        to={routeForText(link)}
                         className="text-sm text-on-surface hover:text-tertiary transition-colors"
                       >
                         {link}
-                      </a>
+                      </Link>
                     </li>
                   ))}
                 </ul>
@@ -103,13 +102,12 @@ export default function Footer() {
               <ul className="space-y-3">
                 {footerData.plan.map((link) => (
                   <li key={link}>
-                    <a
-                      href="#"
-                      onClick={(e) => e.preventDefault()}
+                    <Link
+                      to={routeForText(link)}
                       className="text-sm text-on-surface hover:text-tertiary transition-colors"
                     >
                       {link}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
